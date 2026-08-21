@@ -1,0 +1,87 @@
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const dataPath = join(here, '..', 'data', 'timeline.json')
+
+const ENTRY_TYPES = ['work', 'education', 'project']
+const REQUIRED_FIELDS = ['id', 'type', 'title', 'organisation', 'startDate']
+
+/**
+ * Fails loudly at startup rather than serving a half-broken payload, so a typo
+ * in timeline.json shows up as a clear message instead of a blank page.
+ */
+function validate(data) {
+  if (!data || typeof data !== 'object') {
+    throw new Error('timeline.json must contain a JSON object')
+  }
+  if (!data.profile || typeof data.profile !== 'object') {
+    throw new Error('timeline.json is missing a "profile" object')
+  }
+  if (!Array.isArray(data.entries)) {
+    throw new Error('timeline.json is missing an "entries" array')
+  }
+
+  const seen = new Set()
+  for (const [index, entry] of data.entries.entries()) {
+    const where = `entries[${index}]`
+
+    for (const field of REQUIRED_FIELDS) {
+      if (!entry?.[field]) {
+        throw new Error(`${where} is missing the required field "${field}"`)
+      }
+    }
+    if (!ENTRY_TYPES.includes(entry.type)) {
+      throw new Error(
+        `${where} has type "${entry.type}", expected one of ${ENTRY_TYPES.join(', ')}`
+      )
+    }
+    if (seen.has(entry.id)) {
+      throw new Error(`${where} repeats the id "${entry.id}", which must be unique`)
+    }
+    seen.add(entry.id)
+  }
+}
+
+/** Newest first. Ongoing entries win ties so they surface above finished ones. */
+function byMostRecent(a, b) {
+  if (a.startDate !== b.startDate) return a.startDate < b.startDate ? 1 : -1
+  if (!a.endDate && b.endDate) return -1
+  if (a.endDate && !b.endDate) return 1
+  return 0
+}
+
+function normalise(entry) {
+  return {
+    ...entry,
+    endDate: entry.endDate ?? null,
+    location: entry.location ?? '',
+    summary: entry.summary ?? '',
+    highlights: entry.highlights ?? [],
+    tags: entry.tags ?? [],
+  }
+}
+
+export function loadTimeline() {
+  let raw
+  try {
+    raw = readFileSync(dataPath, 'utf8')
+  } catch (cause) {
+    throw new Error(`Could not read ${dataPath}`, { cause })
+  }
+
+  let data
+  try {
+    data = JSON.parse(raw)
+  } catch (cause) {
+    throw new Error(`${dataPath} is not valid JSON`, { cause })
+  }
+
+  validate(data)
+
+  return {
+    profile: data.profile,
+    entries: data.entries.map(normalise).sort(byMostRecent),
+  }
+}

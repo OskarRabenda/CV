@@ -1,0 +1,106 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "headline": "Placeholder headline — what you do, in one line",
+    "intro": "A short paragraph introducing yourself. Replace this, along with everything below, in server/src/data/timeline.json. The site reads that one file, so you never need to touch a component to update your experience.",
+    "location": "Eindhoven, Netherlands",
+    "email": "you@example.com",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/yourhandle" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/yourhandle" }
+    ]
+  },
+  "entries": [
+    {
+      "id": "placeholder-current-role",
+      "type": "work",
+      "title": "Your Current Role",
+      "organisation": "Company Name",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2025-09",
+      "endDate": null,
+      "summary": "One or two sentences describing what this role involves and what you are responsible for.",
+      "highlights": [
+        "A concrete thing you built, shipped, or improved.",
+        "A measurable result, with the number in it.",
+        "A responsibility that shows scope or ownership."
+      ],
+      "tags": ["React", "Node.js", "PostgreSQL"]
+    },
+    {
+      "id": "placeholder-internship",
+      "type": "work",
+      "title": "Software Engineering Intern",
+      "organisation": "Another Company",
+      "location": "Amsterdam, Netherlands",
+      "startDate": "2025-02",
+      "endDate": "2025-08",
+      "summary": "What the internship focused on and which team you sat with.",
+      "highlights": [
+        "The main project you delivered during the placement.",
+        "Something you learned that changed how you work."
+      ],
+      "tags": ["Python", "Docker", "CI/CD"]
+    },
+    {
+      "id": "placeholder-side-project",
+      "type": "project",
+      "title": "A Side Project Worth Showing",
+      "organisation": "Personal",
+      "location": "Remote",
+      "startDate": "2024-11",
+      "endDate": "2025-03",
+      "summary": "What the project does and why you started it.",
+      "highlights": [
+        "The interesting technical problem you had to solve.",
+        "Usage, stars, or whatever counts as traction here."
+      ],
+      "tags": ["TypeScript", "WebGL"]
+    },
+    {
+      "id": "placeholder-masters",
+      "type": "education",
+      "title": "MSc in Your Programme",
+      "organisation": "Eindhoven University of Technology",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2024-09",
+      "endDate": null,
+      "summary": "Your specialisation and the direction of your thesis.",
+      "highlights": [
+        "Relevant coursework or a track you chose.",
+        "Thesis topic or research group."
+      ],
+      "tags": ["Data Engineering", "Distributed Systems"]
+    },
+    {
+      "id": "placeholder-teaching",
+      "type": "work",
+      "title": "Teaching Assistant",
+      "organisation": "Eindhoven University of Technology",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2023-09",
+      "endDate": "2024-06",
+      "summary": "The course you assisted on and what your role covered.",
+      "highlights": [
+        "Number of students you supported each week.",
+        "Material you wrote or graded."
+      ],
+      "tags": ["Teaching", "Algorithms"]
+    },
+    {
+      "id": "placeholder-bachelors",
+      "type": "education",
+      "title": "BSc in Your Programme",
+      "organisation": "Eindhoven University of Technology",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2021-09",
+      "endDate": "2024-07",
+      "summary": "What you studied and anything that distinguished your track.",
+      "highlights": [
+        "Final project or bachelor thesis subject.",
+        "An award, honours track, or committee role."
+      ],
+      "tags": ["Computer Science"]
+    }
+  ]
+}
