@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+client/dist/
+dist/
+build/
+
+# logs
+*.log
+npm-debug.log*
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# editor / os
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# agent working files
+skill-observations/
