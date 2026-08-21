@@ -1,0 +1,62 @@
+import { formatDuration, formatRange } from '../lib/formatDate.js'
+import { useReveal } from '../hooks/useReveal.js'
+
+const TYPE_LABELS = {
+  work: 'Work',
+  education: 'Education',
+  project: 'Project',
+}
+
+export default function TimelineEntry({ entry }) {
+  const [ref, isVisible] = useReveal()
+  const { type, title, organisation, location, startDate, endDate, summary } = entry
+  const highlights = entry.highlights ?? []
+  const tags = entry.tags ?? []
+  const duration = formatDuration(startDate, endDate)
+
+  return (
+    <li
+      ref={ref}
+      className={`entry entry--${type} ${isVisible ? 'is-visible' : ''}`}
+      data-type={type}
+    >
+      <span className="entry__dot" aria-hidden="true" />
+
+      <article className="entry__card">
+        <div className="entry__meta">
+          <time className="entry__dates" dateTime={startDate}>
+            {formatRange(startDate, endDate)}
+          </time>
+          {duration && <span className="entry__duration">{duration}</span>}
+          <span className="entry__type">{TYPE_LABELS[type] ?? type}</span>
+        </div>
+
+        <h3 className="entry__title">{title}</h3>
+        <p className="entry__organisation">
+          {organisation}
+          {location && <span className="entry__location">{location}</span>}
+        </p>
+
+        {summary && <p className="entry__summary">{summary}</p>}
+
+        {highlights.length > 0 && (
+          <ul className="entry__highlights">
+            {highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        )}
+
+        {tags.length > 0 && (
+          <ul className="entry__tags" aria-label="Skills and tools">
+            {tags.map((tag) => (
+              <li key={tag} className="entry__tag">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </article>
+    </li>
+  )
+}
