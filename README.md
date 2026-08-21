@@ -45,8 +45,8 @@ this:
   "title": "Your Role",
   "organisation": "Company Name",
   "location": "Eindhoven, Netherlands",
-  "startDate": "2025-09",
-  "endDate": null,
+  "startDate": "2024-04-22",
+  "endDate": "2024-10-15",
   "summary": "One or two sentences.",
   "highlights": ["Bullet points about what you did."],
   "tags": ["React", "Node.js"]
@@ -59,15 +59,20 @@ this:
 | `type`         | yes      | `work`, `education`, or `project` — sets dot colour |
 | `title`        | yes      | Role or qualification                              |
 | `organisation` | yes      | Employer, school, or project owner                 |
-| `startDate`    | yes      | `YYYY-MM`                                          |
-| `endDate`      | no       | `YYYY-MM`, or `null` for ongoing ("Present")       |
+| `startDate`    | yes      | `YYYY-MM` or `YYYY-MM-DD`                          |
+| `endDate`      | no       | Same formats, or `null` for ongoing ("Present")    |
 | `location`     | no       |                                                    |
 | `summary`      | no       |                                                    |
 | `highlights`   | no       | Array of strings                                   |
 | `tags`         | no       | Array of strings                                   |
 
-Entries are sorted newest-first by the server, so order in the file does not
-matter. If a required field is missing or a `type` is misspelled, the server
+Dates take either precision. `2024-09` renders as "Sep 2024"; `2024-09-28`
+renders as "28 Sep 2024". Mix them freely — durations are calculated correctly
+either way.
+
+Entries are sorted newest-first by **start** date, so order in the file does not
+matter. If a required field is missing, a `type` is misspelled, a date is
+malformed, an `id` repeats, or an entry ends before it starts, the server
 refuses to start and prints exactly which entry is wrong.
 
 ## Production

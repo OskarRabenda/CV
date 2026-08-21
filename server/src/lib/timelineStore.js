@@ -7,6 +7,7 @@ const dataPath = join(here, '..', 'data', 'timeline.json')
 
 const ENTRY_TYPES = ['work', 'education', 'project']
 const REQUIRED_FIELDS = ['id', 'type', 'title', 'organisation', 'startDate']
+const DATE_PATTERN = /^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$/
 
 /**
  * Fails loudly at startup rather than serving a half-broken payload, so a typo
@@ -36,6 +37,19 @@ function validate(data) {
       throw new Error(
         `${where} has type "${entry.type}", expected one of ${ENTRY_TYPES.join(', ')}`
       )
+    }
+    if (!DATE_PATTERN.test(entry.startDate)) {
+      throw new Error(
+        `${where} has startDate "${entry.startDate}", expected YYYY-MM or YYYY-MM-DD`
+      )
+    }
+    if (entry.endDate != null && !DATE_PATTERN.test(entry.endDate)) {
+      throw new Error(
+        `${where} has endDate "${entry.endDate}", expected YYYY-MM, YYYY-MM-DD, or null`
+      )
+    }
+    if (entry.endDate != null && entry.endDate < entry.startDate) {
+      throw new Error(`${where} ends (${entry.endDate}) before it starts (${entry.startDate})`)
     }
     if (seen.has(entry.id)) {
       throw new Error(`${where} repeats the id "${entry.id}", which must be unique`)
