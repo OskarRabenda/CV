@@ -7,6 +7,25 @@
   },
   "entries": [
     {
+      "id": "elephant-goes-fishing",
+      "type": "project",
+      "title": "Elephant goes Fishing, a Java game",
+      "organisation": "Eindhoven University of Technology, group project",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2025-09-10",
+      "endDate": "2025-10-26",
+      "summary": "A 2D fishing game in Java where you play an elephant casting a rod into the ocean, working up the food chain with the goal of landing the shark. Built with Maven, using the FastNoise library for Perlin-noise scenery.",
+      "highlights": [
+        "Built the entity system on two levels of abstraction: every game entity extends a GameObject abstract class, and an abstract Fish class extends it in turn, which each fish type then extends. This standardised updates, renders, and dimensions so helper code worked across every entity.",
+        "Implemented physics-based casting and reeling. Hold Space to charge the rod, release to cast the hook as a projectile, then hold Space again to reel it in; on hitting water the hook switches to higher resistance and a normal force.",
+        "Designed a lure economy across seven fish, from Ribbon Rick at 50 to the Shark at 5000, each with its own minimum lure strength, depth band, and swim speed, so deeper and faster fish demand stronger bait.",
+        "Built a shop and bank GUI with cast power, line length, and lure strength upgrades spent against a live balance, plus an ecosystem that respawns fish so no species can be exhausted.",
+        "Collaborated over git and GitHub, merging to main at the start of every in-person session and branching off again to work in parallel between them.",
+        "Adopted Maven as the build system once differences between our operating systems made a hand-rolled builder impractical for the team."
+      ],
+      "tags": ["Java", "Maven", "Object-Oriented Design", "Game Physics", "Git", "Perlin Noise"]
+    },
+    {
       "id": "coursera-manage-security-risks",
       "type": "education",
       "title": "Play it safe: Manage Security Risks",
