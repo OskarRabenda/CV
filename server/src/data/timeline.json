@@ -1,106 +1,128 @@
 {
   "profile": {
-    "name": "Your Name",
-    "headline": "Placeholder headline — what you do, in one line",
-    "intro": "A short paragraph introducing yourself. Replace this, along with everything below, in server/src/data/timeline.json. The site reads that one file, so you never need to touch a component to update your experience.",
-    "location": "Eindhoven, Netherlands",
-    "email": "you@example.com",
-    "links": [
-      { "label": "GitHub", "url": "https://github.com/yourhandle" },
-      { "label": "LinkedIn", "url": "https://linkedin.com/in/yourhandle" }
-    ]
+    "name": "Oskar Rabenda",
+    "headline": "Student at Computer Science and Engineering TU/e",
+    "email": "oskar.rb123@gmail.com",
+    "links": []
   },
   "entries": [
     {
-      "id": "placeholder-current-role",
-      "type": "work",
-      "title": "Your Current Role",
-      "organisation": "Company Name",
-      "location": "Eindhoven, Netherlands",
-      "startDate": "2025-09",
-      "endDate": null,
-      "summary": "One or two sentences describing what this role involves and what you are responsible for.",
+      "id": "coursera-manage-security-risks",
+      "type": "education",
+      "title": "Play it safe: Manage Security Risks",
+      "organisation": "Coursera, part of the Google Cybersecurity Professional Certificate",
+      "location": "Online",
+      "startDate": "2024-10-01",
+      "endDate": "2024-10-25",
+      "summary": "The second course of the Google Cybersecurity Professional Certificate, covering how organisations identify and control the risks facing their operations.",
       "highlights": [
-        "A concrete thing you built, shipped, or improved.",
-        "A measurable result, with the number in it.",
-        "A responsibility that shows scope or ownership."
+        "Identified the primary threats, risks, and vulnerabilities to business operations.",
+        "Examined how organisations use security frameworks and controls to protect their operations.",
+        "Defined commonly used Security Information and Event Management (SIEM) tools."
       ],
-      "tags": ["React", "Node.js", "PostgreSQL"]
+      "tags": ["Risk Management", "Security Frameworks", "SIEM"]
     },
     {
-      "id": "placeholder-internship",
-      "type": "work",
-      "title": "Software Engineering Intern",
-      "organisation": "Another Company",
-      "location": "Amsterdam, Netherlands",
-      "startDate": "2025-02",
-      "endDate": "2025-08",
-      "summary": "What the internship focused on and which team you sat with.",
+      "id": "coursera-foundations-of-cybersecurity",
+      "type": "education",
+      "title": "Foundations of Cybersecurity",
+      "organisation": "Coursera, part of the Google Cybersecurity Professional Certificate",
+      "location": "Online",
+      "startDate": "2024-09-10",
+      "endDate": "2024-09-28",
+      "summary": "The opening course of the Google Cybersecurity Professional Certificate, introducing the role of a security analyst and the field they work in.",
       "highlights": [
-        "The main project you delivered during the placement.",
-        "Something you learned that changed how you work."
+        "Recognised the core skills and knowledge needed to become a cybersecurity analyst.",
+        "Identified how security attacks impact business operations.",
+        "Explained security ethics and identified common tools used by cybersecurity analysts."
       ],
-      "tags": ["Python", "Docker", "CI/CD"]
+      "tags": ["Cybersecurity", "Security Ethics", "Threat Analysis"]
     },
     {
-      "id": "placeholder-side-project",
+      "id": "physics-extended-essay-research",
       "type": "project",
-      "title": "A Side Project Worth Showing",
-      "organisation": "Personal",
-      "location": "Remote",
-      "startDate": "2024-11",
-      "endDate": "2025-03",
-      "summary": "What the project does and why you started it.",
+      "title": "Scientific research for an Extended Essay in Physics",
+      "organisation": "International School of Ekola, IB Diploma Programme",
+      "location": "Wroclaw, Poland",
+      "startDate": "2024-06-01",
+      "endDate": "2025-04-14",
+      "summary": "Research question: how do varying diameters of copper wires affect the relationship between resistivity and temperature? An independent experimental study, chosen because copper is one of the most common materials in electronics and I wanted to understand how changing a wire's size changes its characteristics.",
       "highlights": [
-        "The interesting technical problem you had to solve.",
-        "Usage, stars, or whatever counts as traction here."
+        "Ran multiple trials measuring the resistivity of copper wires of varying diameters, holding temperature and voltage as controlled variables.",
+        "Collected direct and indirect voltage, current, and resistance data using a potential divider circuit and data loggers.",
+        "Controlled temperature with a precisely regulated water bath in which coils of differing diameter were submerged.",
+        "Tested the prediction from R = p(1/A) that a greater diameter increases area and therefore lowers resistivity, against literature values of 1.68e-8 ohm-m at 20 C and 1.72e-8 ohm-m at 25 C."
       ],
-      "tags": ["TypeScript", "WebGL"]
+      "tags": ["Physics", "Experimental Design", "Data Analysis", "Data Loggers"]
     },
     {
-      "id": "placeholder-masters",
-      "type": "education",
-      "title": "MSc in Your Programme",
-      "organisation": "Eindhoven University of Technology",
-      "location": "Eindhoven, Netherlands",
-      "startDate": "2024-09",
-      "endDate": null,
-      "summary": "Your specialisation and the direction of your thesis.",
-      "highlights": [
-        "Relevant coursework or a track you chose.",
-        "Thesis topic or research group."
-      ],
-      "tags": ["Data Engineering", "Distributed Systems"]
-    },
-    {
-      "id": "placeholder-teaching",
+      "id": "pykmc-internship-moderator",
       "type": "work",
-      "title": "Teaching Assistant",
-      "organisation": "Eindhoven University of Technology",
-      "location": "Eindhoven, Netherlands",
-      "startDate": "2023-09",
-      "endDate": "2024-06",
-      "summary": "The course you assisted on and what your role covered.",
+      "title": "Internship; Moderator at Pykmc.pl, community of 83,000+ gamers",
+      "organisation": "Pykmc.pl, a company operating a Minecraft server",
+      "location": "Warsaw, Poland",
+      "startDate": "2024-04-22",
+      "endDate": "2024-10-15",
+      "summary": "In my junior year I applied for an internship at my favourite gaming company, responsible for responding to player queries, managing community tickets, detecting suspicious software, and moderating chat.",
       "highlights": [
-        "Number of students you supported each week.",
-        "Material you wrote or graded."
+        "Handled queries and community tickets for a player base of more than 83,000 gamers.",
+        "Checked whether players were running programs that could unfairly influence their performance, and acted on what I found.",
+        "Moderated chat, muting players who behaved inappropriately and helping others with issues they hit while gaming.",
+        "Supervised another team member for the first time, guiding them throughout their journey.",
+        "First role where my actions were fully accountable and visibly fed into the decision-making process."
       ],
-      "tags": ["Teaching", "Algorithms"]
+      "tags": ["Community Moderation", "Anti-Cheat", "Player Support", "Teamwork"]
     },
     {
-      "id": "placeholder-bachelors",
-      "type": "education",
-      "title": "BSc in Your Programme",
-      "organisation": "Eindhoven University of Technology",
-      "location": "Eindhoven, Netherlands",
-      "startDate": "2021-09",
-      "endDate": "2024-07",
-      "summary": "What you studied and anything that distinguished your track.",
+      "id": "video-editing-self-learn",
+      "type": "project",
+      "title": "Video editing self-learn (Adobe Premiere Pro)",
+      "organisation": "Self-directed",
+      "location": "Wroclaw, Poland",
+      "startDate": "2023-09-10",
+      "endDate": "2024-04-01",
+      "summary": "Taught myself video editing in Adobe Premiere Pro and produced work for other creators alongside my own projects.",
       "highlights": [
-        "Final project or bachelor thesis subject.",
-        "An award, honours track, or committee role."
+        "Created content for several creators and a video advertisement for a company.",
+        "Learned effects automation, how to find and use plugins, and the fundamentals of cuts, captions, transitions, and simple animation.",
+        "Most complex project was a science project cut from over 3 GB of footage."
       ],
-      "tags": ["Computer Science"]
+      "tags": ["Adobe Premiere Pro", "Video Editing", "Motion Graphics"]
+    },
+    {
+      "id": "giganci-hacking-cybersecurity",
+      "type": "education",
+      "title": "Hacking and Cybersecurity course",
+      "organisation": "Giganci Programowania",
+      "location": "Poland",
+      "startDate": "2022-09-01",
+      "endDate": "2023-06-17",
+      "summary": "A year-long course on how malicious software is built, located, and defended against, and how to navigate the darker corners of the web safely.",
+      "highlights": [
+        "Phishing: recognising the techniques and how they are constructed.",
+        "Web technologies: HTML, CSS, and JavaScript through the lens of web security.",
+        "Proxies, VPNs, Tor, and the deep web as tools for privacy and online security.",
+        "Basic and advanced hacking techniques, including keyloggers and password capture, studied in order to defend against them.",
+        "Web application security: running security tests and identifying vulnerabilities that lead to unauthorised actions.",
+        "Content Security Policy and the security implications of content management systems."
+      ],
+      "tags": ["Ethical Hacking", "Web Security", "HTML", "CSS", "JavaScript"]
+    },
+    {
+      "id": "giganci-csharp-course",
+      "type": "education",
+      "title": "C# course",
+      "organisation": "Giganci Programowania",
+      "location": "Poland",
+      "startDate": "2021-09-01",
+      "endDate": "2022-01-21",
+      "summary": "Foundations of C# and of algorithmic thinking, built around writing small pieces of working software.",
+      "highlights": [
+        "Built calculators, a brick breaker game, and login pages.",
+        "Variables and data types, mathematical and logical operators.",
+        "Conditional statements, loops, arrays, and methods for code reuse."
+      ],
+      "tags": ["C#", "Algorithmic Thinking", "Software Basics"]
     }
   ]
 }
