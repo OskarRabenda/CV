@@ -1,25 +1,10 @@
-import { useMemo, useState } from 'react'
 import Footer from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
 import Timeline from './components/Timeline.jsx'
-import TimelineFilters from './components/TimelineFilters.jsx'
 import { useTimeline } from './hooks/useTimeline.js'
 
 export default function App() {
   const { profile, entries, status, error, reload } = useTimeline()
-  const [filter, setFilter] = useState('all')
-
-  const counts = useMemo(() => {
-    return entries.reduce(
-      (acc, entry) => ({ ...acc, [entry.type]: (acc[entry.type] ?? 0) + 1 }),
-      { all: entries.length }
-    )
-  }, [entries])
-
-  const visibleEntries = useMemo(
-    () => (filter === 'all' ? entries : entries.filter((entry) => entry.type === filter)),
-    [entries, filter]
-  )
 
   if (status === 'loading') {
     return (
@@ -48,12 +33,7 @@ export default function App() {
 
       <main className="timeline">
         <div className="timeline__inner">
-          <div className="timeline__header">
-            <h2 className="timeline__title">Experience</h2>
-            <TimelineFilters active={filter} counts={counts} onChange={setFilter} />
-          </div>
-
-          <Timeline entries={visibleEntries} />
+          <Timeline entries={entries} />
         </div>
       </main>
 

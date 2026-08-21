@@ -27,7 +27,7 @@ export default function TimelineEntry({ entry }) {
           <span className="entry__type">{TYPE_LABELS[type] ?? type}</span>
         </div>
 
-        <h3 className="entry__title">{title}</h3>
+        <h2 className="entry__title">{title}</h2>
         <p className="entry__organisation">
           {organisation}
           {location && (

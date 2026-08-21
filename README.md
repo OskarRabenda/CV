@@ -56,7 +56,7 @@ this:
 | Field          | Required | Notes                                              |
 | -------------- | -------- | -------------------------------------------------- |
 | `id`           | yes      | Must be unique across all entries                  |
-| `type`         | yes      | `work`, `education`, or `project` — shown on the card and drives the filters |
+| `type`         | yes      | `work`, `education`, or `project` — shown on the card |
 | `title`        | yes      | Role or qualification                              |
 | `organisation` | yes      | Employer, school, or project owner                 |
 | `startDate`    | yes      | `YYYY-MM` or `YYYY-MM-DD`                          |
@@ -99,7 +99,7 @@ process, one port. Set `PORT` to change it.
 cv/
 ├── client/                 React + Vite
 │   └── src/
-│       ├── components/     Hero, Timeline, TimelineEntry, filters, footer
+│       ├── components/     Hero, Timeline, TimelineEntry, Footer
 │       ├── hooks/          useTimeline (fetch), useReveal (scroll animation)
 │       ├── lib/            date formatting
 │       └── styles/         global tokens + per-section CSS

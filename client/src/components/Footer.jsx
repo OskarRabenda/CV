@@ -5,7 +5,7 @@ export default function Footer({ profile }) {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <p className="footer__prompt">Want the longer version? Get in touch.</p>
+        <p className="footer__prompt">Want to know more? Get in touch.</p>
 
         {email && (
           <a className="footer__email" href={`mailto:${email}`}>
