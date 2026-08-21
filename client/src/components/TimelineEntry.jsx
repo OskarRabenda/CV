@@ -15,11 +15,7 @@ export default function TimelineEntry({ entry }) {
   const duration = formatDuration(startDate, endDate)
 
   return (
-    <li
-      ref={ref}
-      className={`entry entry--${type} ${isHidden ? 'is-hidden' : ''}`}
-      data-type={type}
-    >
+    <li ref={ref} className={`entry ${isHidden ? 'is-hidden' : ''}`} data-type={type}>
       <span className="entry__dot" aria-hidden="true" />
 
       <article className="entry__card">

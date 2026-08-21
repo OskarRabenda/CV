@@ -56,7 +56,7 @@ this:
 | Field          | Required | Notes                                              |
 | -------------- | -------- | -------------------------------------------------- |
 | `id`           | yes      | Must be unique across all entries                  |
-| `type`         | yes      | `work`, `education`, or `project` — sets dot colour |
+| `type`         | yes      | `work`, `education`, or `project` — shown on the card and drives the filters |
 | `title`        | yes      | Role or qualification                              |
 | `organisation` | yes      | Employer, school, or project owner                 |
 | `startDate`    | yes      | `YYYY-MM` or `YYYY-MM-DD`                          |
@@ -113,7 +113,8 @@ cv/
 
 ## Notes
 
-- Light and dark themes follow the operating system setting.
+- Light and dark themes follow the operating system setting. Every text colour
+  clears WCAG AA contrast in both.
 - Scroll-reveal animations are disabled for anyone with
   `prefers-reduced-motion: reduce`, and cards stay visible if the animation
   never runs.

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import Footer from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
-import ScrollProgress from './components/ScrollProgress.jsx'
 import Timeline from './components/Timeline.jsx'
 import TimelineFilters from './components/TimelineFilters.jsx'
 import { useTimeline } from './hooks/useTimeline.js'
@@ -45,10 +44,9 @@ export default function App() {
 
   return (
     <>
-      <ScrollProgress />
       <Hero profile={profile} />
 
-      <main id="timeline" className="timeline">
+      <main className="timeline">
         <div className="timeline__inner">
           <div className="timeline__header">
             <h2 className="timeline__title">Experience</h2>

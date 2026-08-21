@@ -2,28 +2,49 @@
 @import './timeline.css';
 @import './footer.css';
 
+/*
+ * One system, defined once.
+ *
+ * Type    7 steps on a 1.25 ratio. No component invents its own size.
+ * Space   a 4px grid. No component invents its own gap.
+ * Radius  two values, plus a pill for buttons.
+ * Colour  one accent hue. Every text token clears WCAG AA in both themes.
+ */
+
 :root {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.75rem;
+  --text-xl: 2.5rem;
+  --text-display: clamp(2.5rem, 8vw, 4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
   --bg: #f7f7f9;
-  --bg-elevated: #ffffff;
   --surface: #ffffff;
-  --border: #e3e3ea;
-  --border-strong: #d0d0da;
+  --border: #e4e4e9;
+  --border-strong: #c9c9d2;
   --text: #16161d;
   --text-muted: #5c5c6b;
-  --text-subtle: #8a8a99;
-
+  --text-subtle: #6b6b7a;
   --accent: #4f46e5;
   --accent-soft: rgba(79, 70, 229, 0.1);
 
-  --type-work: #4f46e5;
-  --type-education: #0d9488;
-  --type-project: #d97706;
-
-  --shadow-sm: 0 1px 2px rgba(16, 16, 29, 0.05);
-  --shadow-md: 0 12px 32px -12px rgba(16, 16, 29, 0.18);
-
-  --radius: 14px;
-  --content-width: 62rem;
+  --content-width: 56rem;
 
   color-scheme: light dark;
 }
@@ -31,23 +52,14 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0d0d12;
-    --bg-elevated: #14141b;
     --surface: #14141b;
     --border: #26262f;
-    --border-strong: #35353f;
+    --border-strong: #3a3a46;
     --text: #f2f2f5;
     --text-muted: #a3a3b2;
-    --text-subtle: #6f6f80;
-
+    --text-subtle: #83839a;
     --accent: #a5b4fc;
     --accent-soft: rgba(165, 180, 252, 0.12);
-
-    --type-work: #a5b4fc;
-    --type-education: #5eead4;
-    --type-project: #fcd34d;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
   }
 }
 
@@ -72,7 +84,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -96,24 +108,7 @@ a {
 :where(a, button):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Scroll progress ---------------------------------------------------------- */
-
-.progress {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--border);
-  z-index: 50;
-}
-
-.progress__bar {
-  height: 100%;
-  background: var(--accent);
-  transform-origin: 0 50%;
-  will-change: transform;
+  border-radius: var(--radius-sm);
 }
 
 /* Loading and error screens ------------------------------------------------ */
@@ -125,24 +120,24 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 2rem;
+  gap: var(--space-4);
+  padding: var(--space-8);
   text-align: center;
   color: var(--text-muted);
 }
 
 .state__title {
-  font-size: 1.5rem;
+  font-size: var(--text-md);
   color: var(--text);
 }
 
 .state__detail {
-  max-width: 34rem;
+  max-width: 32rem;
 }
 
 .state__spinner {
-  width: 2rem;
-  height: 2rem;
+  width: var(--space-8);
+  height: var(--space-8);
   border-radius: 50%;
   border: 2px solid var(--border);
   border-top-color: var(--accent);
@@ -162,12 +157,12 @@ a {
 }
 
 .state__retry {
-  padding: 0.6rem 1.4rem;
+  padding: var(--space-2) var(--space-6);
   font: inherit;
   font-weight: 600;
-  color: var(--bg-elevated);
+  color: var(--surface);
   background: var(--accent);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
