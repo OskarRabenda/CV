@@ -1,10 +1,173 @@
+@import './hero.css';
+@import './timeline.css';
+@import './footer.css';
+
+:root {
+  --bg: #f7f7f9;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --border: #e3e3ea;
+  --border-strong: #d0d0da;
+  --text: #16161d;
+  --text-muted: #5c5c6b;
+  --text-subtle: #8a8a99;
+
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+
+  --type-work: #4f46e5;
+  --type-education: #0d9488;
+  --type-project: #d97706;
+
+  --shadow-sm: 0 1px 2px rgba(16, 16, 29, 0.05);
+  --shadow-md: 0 12px 32px -12px rgba(16, 16, 29, 0.18);
+
+  --radius: 14px;
+  --content-width: 62rem;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d12;
+    --bg-elevated: #14141b;
+    --surface: #14141b;
+    --border: #26262f;
+    --border-strong: #35353f;
+    --text: #f2f2f5;
+    --text-muted: #a3a3b2;
+    --text-subtle: #6f6f80;
+
+    --accent: #a5b4fc;
+    --accent-soft: rgba(165, 180, 252, 0.12);
+
+    --type-work: #a5b4fc;
+    --type-education: #5eead4;
+    --type-project: #fcd34d;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  }
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scroll progress ---------------------------------------------------------- */
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--border);
+  z-index: 50;
+}
+
+.progress__bar {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* Loading and error screens ------------------------------------------------ */
+
+.state {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.state__title {
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.state__detail {
+  max-width: 34rem;
+}
+
+.state__spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state__spinner {
+    animation-duration: 2s;
+  }
+}
+
+.state__retry {
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bg-elevated);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
 }

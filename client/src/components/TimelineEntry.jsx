@@ -8,7 +8,7 @@ const TYPE_LABELS = {
 }
 
 export default function TimelineEntry({ entry }) {
-  const [ref, isVisible] = useReveal()
+  const [ref, isHidden] = useReveal()
   const { type, title, organisation, location, startDate, endDate, summary } = entry
   const highlights = entry.highlights ?? []
   const tags = entry.tags ?? []
@@ -17,7 +17,7 @@ export default function TimelineEntry({ entry }) {
   return (
     <li
       ref={ref}
-      className={`entry entry--${type} ${isVisible ? 'is-visible' : ''}`}
+      className={`entry entry--${type} ${isHidden ? 'is-hidden' : ''}`}
       data-type={type}
     >
       <span className="entry__dot" aria-hidden="true" />
@@ -34,7 +34,16 @@ export default function TimelineEntry({ entry }) {
         <h3 className="entry__title">{title}</h3>
         <p className="entry__organisation">
           {organisation}
-          {location && <span className="entry__location">{location}</span>}
+          {location && (
+            <>
+              {/* A real separator in the DOM, so assistive tech does not read
+                  "Company NameEindhoven" as a single word. */}
+              <span className="entry__separator" aria-hidden="true">
+                {' · '}
+              </span>
+              <span className="entry__location">{location}</span>
+            </>
+          )}
         </p>
 
         {summary && <p className="entry__summary">{summary}</p>}

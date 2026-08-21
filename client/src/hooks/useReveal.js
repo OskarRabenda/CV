@@ -1,39 +1,40 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * Flips to visible the first time the element scrolls into view, then stops
- * observing. Anyone who asked for reduced motion starts visible instead, so
- * content never depends on an animation that will not run.
+ * Reveal-on-scroll that fails safe: the element renders visible, and only gets
+ * hidden once we know an observer is actually watching it. If JS never runs,
+ * IntersectionObserver is missing, or the visitor asked for reduced motion, the
+ * content simply stays on screen rather than being stranded at opacity 0.
  */
 export function useReveal() {
   const ref = useRef(null)
-  const [isVisible, setIsVisible] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current
     if (!node) return
 
-    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true)
-      return
-    }
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
-        setIsVisible(true)
+        setIsHidden(false)
         observer.disconnect()
       },
       { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
     )
 
+    // Hide before paint, so there is no flash of the un-animated card.
+    setIsHidden(true)
     observer.observe(node)
+
     return () => observer.disconnect()
   }, [])
 
-  return [ref, isVisible]
+  return [ref, isHidden]
 }
