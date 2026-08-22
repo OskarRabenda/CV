@@ -32,7 +32,12 @@
         "JUnit",
         "UML",
         "Git"
-      ]
+      ],
+      "media": {
+        "src": "/media/data-structures-visualiser.mp4",
+        "label": "Watch the visualiser",
+        "caption": "Stepping through an operation on the canvas beside the pseudo-code trace."
+      }
     },
     {
       "id": "system-health-dashboard",
@@ -61,7 +66,12 @@
         "REST APIs",
         "Data Visualisation",
         "Git"
-      ]
+      ],
+      "media": {
+        "src": "/media/personal-health-dashboard.mp4",
+        "label": "Watch the dashboard",
+        "caption": "The dashboard in use, including the route transition and the 3D intro."
+      }
     },
     {
       "id": "elephant-goes-fishing",
@@ -80,7 +90,19 @@
         "Collaborated over git and GitHub, merging to main at the start of every in-person session and branching off again to work in parallel between them.",
         "Adopted Maven as the build system once differences between our operating systems made a hand-rolled builder impractical for the team."
       ],
-      "tags": ["Java", "Maven", "Object-Oriented Design", "Game Physics", "Git", "Perlin Noise"]
+      "tags": [
+        "Java",
+        "Maven",
+        "Object-Oriented Design",
+        "Game Physics",
+        "Git",
+        "Perlin Noise"
+      ],
+      "media": {
+        "src": "/media/elephant-goes-fishing.mp4",
+        "label": "Watch the game",
+        "caption": "Charging the rod, casting, and reeling a fish in."
+      }
     },
     {
       "id": "coursera-manage-security-risks",
@@ -96,7 +118,11 @@
         "Examined how organisations use security frameworks and controls to protect their operations.",
         "Defined commonly used Security Information and Event Management (SIEM) tools."
       ],
-      "tags": ["Risk Management", "Security Frameworks", "SIEM"]
+      "tags": [
+        "Risk Management",
+        "Security Frameworks",
+        "SIEM"
+      ]
     },
     {
       "id": "coursera-foundations-of-cybersecurity",
@@ -112,7 +138,11 @@
         "Identified how security attacks impact business operations.",
         "Explained security ethics and identified common tools used by cybersecurity analysts."
       ],
-      "tags": ["Cybersecurity", "Security Ethics", "Threat Analysis"]
+      "tags": [
+        "Cybersecurity",
+        "Security Ethics",
+        "Threat Analysis"
+      ]
     },
     {
       "id": "physics-extended-essay-research",
@@ -129,7 +159,12 @@
         "Controlled temperature with a precisely regulated water bath in which coils of differing diameter were submerged.",
         "Tested the prediction from R = p(1/A) that a greater diameter increases area and therefore lowers resistivity, against literature values of 1.68e-8 ohm-m at 20 C and 1.72e-8 ohm-m at 25 C."
       ],
-      "tags": ["Physics", "Experimental Design", "Data Analysis", "Data Loggers"]
+      "tags": [
+        "Physics",
+        "Experimental Design",
+        "Data Analysis",
+        "Data Loggers"
+      ]
     },
     {
       "id": "pykmc-internship-moderator",
@@ -147,7 +182,12 @@
         "Supervised another team member for the first time, guiding them throughout their journey.",
         "First role where my actions were fully accountable and visibly fed into the decision-making process."
       ],
-      "tags": ["Community Moderation", "Anti-Cheat", "Player Support", "Teamwork"]
+      "tags": [
+        "Community Moderation",
+        "Anti-Cheat",
+        "Player Support",
+        "Teamwork"
+      ]
     },
     {
       "id": "video-editing-self-learn",
@@ -163,7 +203,11 @@
         "Learned effects automation, how to find and use plugins, and the fundamentals of cuts, captions, transitions, and simple animation.",
         "Most complex project was a science project cut from over 3 GB of footage."
       ],
-      "tags": ["Adobe Premiere Pro", "Video Editing", "Motion Graphics"]
+      "tags": [
+        "Adobe Premiere Pro",
+        "Video Editing",
+        "Motion Graphics"
+      ]
     },
     {
       "id": "giganci-hacking-cybersecurity",
@@ -182,7 +226,13 @@
         "Web application security: running security tests and identifying vulnerabilities that lead to unauthorised actions.",
         "Content Security Policy and the security implications of content management systems."
       ],
-      "tags": ["Ethical Hacking", "Web Security", "HTML", "CSS", "JavaScript"]
+      "tags": [
+        "Ethical Hacking",
+        "Web Security",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
     },
     {
       "id": "giganci-csharp-course",
@@ -198,7 +248,11 @@
         "Variables and data types, mathematical and logical operators.",
         "Conditional statements, loops, arrays, and methods for code reuse."
       ],
-      "tags": ["C#", "Algorithmic Thinking", "Software Basics"]
+      "tags": [
+        "C#",
+        "Algorithmic Thinking",
+        "Software Basics"
+      ]
     }
   ]
 }
