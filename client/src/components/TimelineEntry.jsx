@@ -1,3 +1,4 @@
+import EntryVideo from './EntryVideo.jsx'
 import { formatDuration, formatRange } from '../lib/formatDate.js'
 import { useReveal } from '../hooks/useReveal.js'
 
@@ -51,6 +52,8 @@ export default function TimelineEntry({ entry }) {
             ))}
           </ul>
         )}
+
+        {entry.media && <EntryVideo media={entry.media} title={title} />}
 
         {tags.length > 0 && (
           <ul className="entry__tags" aria-label="Skills and tools">

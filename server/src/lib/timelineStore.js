@@ -51,6 +51,25 @@ function validate(data) {
     if (entry.endDate != null && entry.endDate < entry.startDate) {
       throw new Error(`${where} ends (${entry.endDate}) before it starts (${entry.startDate})`)
     }
+    if (entry.media != null) {
+      const media = entry.media
+      if (typeof media !== 'object' || Array.isArray(media)) {
+        throw new Error(`${where} has a "media" value that is not an object`)
+      }
+      if (typeof media.src !== 'string' || media.src.trim() === '') {
+        throw new Error(`${where} has "media" but no "src" path`)
+      }
+      if (media.src[0] !== '/') {
+        throw new Error(
+          `${where} has media.src "${media.src}", which must start with "/" -- files live in client/public`
+        )
+      }
+      for (const field of ['label', 'caption', 'poster']) {
+        if (media[field] != null && typeof media[field] !== 'string') {
+          throw new Error(`${where} has a media.${field} that is not a string`)
+        }
+      }
+    }
     if (seen.has(entry.id)) {
       throw new Error(`${where} repeats the id "${entry.id}", which must be unique`)
     }
@@ -74,6 +93,7 @@ function normalise(entry) {
     summary: entry.summary ?? '',
     highlights: entry.highlights ?? [],
     tags: entry.tags ?? [],
+    media: entry.media ?? null,
   }
 }
 

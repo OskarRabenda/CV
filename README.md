@@ -75,6 +75,40 @@ matter. If a required field is missing, a `type` is misspelled, a date is
 malformed, an `id` repeats, or an entry ends before it starts, the server
 refuses to start and prints exactly which entry is wrong.
 
+## Attaching a video to a card
+
+Drop the file into `client/public/media/`, then add a `media` block to that
+entry:
+
+```json
+{
+  "id": "elephant-goes-fishing",
+  "title": "Elephant goes Fishing, a Java game",
+  "media": {
+    "src": "/media/elephant-goes-fishing.mp4",
+    "label": "Watch the game",
+    "caption": "Casting, reeling, and landing a fish."
+  }
+}
+```
+
+| Field     | Required | Notes                                                      |
+| --------- | -------- | ---------------------------------------------------------- |
+| `src`     | yes      | Path from the site root. Must start with `/`               |
+| `label`   | no       | Button text. Defaults to "Watch video"                     |
+| `caption` | no       | Shown under the player                                     |
+| `poster`  | no       | Still image, only seen if the reader pauses before playback |
+
+The card shows a small play button. Nothing downloads until it is clicked — the
+`<video>` element is not in the page at all until then, and closing it again
+removes the element, which stops playback and frees the memory. Cards without a
+`media` block show no button.
+
+Anything in `client/public/` is copied verbatim into the build and served at the
+same path, so no configuration is needed. Keep clips short and compressed:
+git stores every version of a binary forever, so a handful of large re-encodes
+will bloat the repository permanently.
+
 ## Production
 
 ```bash
@@ -99,7 +133,7 @@ process, one port. Set `PORT` to change it.
 cv/
 ├── client/                 React + Vite
 │   └── src/
-│       ├── components/     Hero, Timeline, TimelineEntry, Footer
+│       ├── components/     Hero, Timeline, TimelineEntry, EntryVideo, Footer
 │       ├── hooks/          useTimeline (fetch), useReveal (scroll animation)
 │       ├── lib/            date formatting
 │       └── styles/         global tokens + per-section CSS
