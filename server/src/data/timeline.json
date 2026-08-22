@@ -7,6 +7,34 @@
   },
   "entries": [
     {
+      "id": "data-structures-visualiser",
+      "type": "project",
+      "title": "Data Structures Visualiser, a JavaFX study tool",
+      "organisation": "Eindhoven University of Technology, group project",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2026-04-26",
+      "endDate": "2026-06-17",
+      "summary": "A JavaFX desktop application that visualises data structures and algorithms step by step, built as a study aid for the TU/e Data Structures course. Users pick a structure from a filterable catalogue, choose an operation, enter input, and watch the structure change frame by frame beside a pseudo-code trace.",
+      "highlights": [
+        "Designed a three-layer architecture separating an immutable model, a logic layer of data-structure implementations, and a JavaFX UI layer, so algorithms carry no rendering code and screens carry no algorithm.",
+        "Drove every animation from data rather than from the view: each operation returns a list of VisualizationState records, an immutable snapshot holding the current values, the highlighted indices, and a StepType such as INSERTING or MAXIMUM_EXTRACTED.",
+        "Built the visualiser screens on a shared abstract base managing the JavaFX canvas, step-forward and step-back controls, a pseudo-code trace panel following the executing line, a colour legend, an action log, and a reset. Array and sorted-array screens extend it, the latter using binary search for insertion and search.",
+        "Wrote the requirements as testable MoSCoW-prioritised statements across functional, quality, and constraint categories, including a 300 ms budget for filtering a 25-card catalogue and a one-second budget to begin visualising inputs of up to 50 elements.",
+        "Modelled the use case with a use-case diagram and an activity diagram, then mapped each activity node onto a test: JUnit where the node was a pure algorithmic action, manual acceptance checks where it needed visual inspection. Coverage included valid, invalid, and boundary input, asserting that rejected input leaves the structure unmutated.",
+        "Revised the model on review feedback: broadened the actors from Student to Teacher and Teaching Assistant, replaced a mental-state trigger with an observable one, moved filtering into its own alternative scenario, and cut the requirement list where it had grown redundant.",
+        "Worked as a group of six over Git and GitHub, with the application constrained to run offline, with no accounts, credentials, or external API keys."
+      ],
+      "tags": [
+        "Java",
+        "JavaFX",
+        "Object-Oriented Design",
+        "Requirements Engineering",
+        "JUnit",
+        "UML",
+        "Git"
+      ]
+    },
+    {
       "id": "system-health-dashboard",
       "type": "project",
       "title": "System, a personal health dashboard",
