@@ -120,6 +120,35 @@ npm start
 which serves both the API and that build on **http://localhost:4000** — one
 process, one port. Set `PORT` to change it.
 
+## Deploying to Vercel
+
+The repository is ready to import as-is. In Vercel, **Add New Project**, pick this
+repo, and deploy — [`vercel.json`](vercel.json) already supplies the build
+command, the output directory, the rewrites, and the cache headers. No
+environment variables and no framework preset are needed.
+
+Pushing to the default branch redeploys. To update your experience, edit
+`server/src/data/timeline.json`, commit, and push.
+
+### Why there is no server running in production
+
+The timeline never changes at runtime — it is one JSON file on disk. So
+`npm run build` runs the client build and then
+[`scripts/export-timeline.mjs`](scripts/export-timeline.mjs), which calls the
+same `loadTimeline()` the API uses and writes its exact output to
+`client/dist/timeline.json`. `vercel.json` then rewrites `/api/timeline` to that
+file, so a CDN answers the request instead of a server.
+
+The client is unchanged — it still fetches `/api/timeline` in both environments.
+Locally that hits Express through the Vite proxy; in production it hits a static
+file. Because the export is generated from `timelineStore`, validation, sort
+order, and normalisation are identical in both, and a malformed
+`timeline.json` fails the build rather than reaching the site.
+
+The Express server remains the source of truth and still runs locally. It also
+still works for self-hosting — see Production above — if you ever want a real
+server, for example to add an endpoint that writes.
+
 ## API
 
 | Method | Path            | Response                                            |
@@ -142,6 +171,8 @@ cv/
 │       ├── data/           timeline.json  <- your content
 │       ├── lib/            loading, validation, sorting
 │       └── routes/
+├── scripts/                build-time static export
+├── vercel.json             deployment config
 └── docs/superpowers/specs/ design document
 ```
 
