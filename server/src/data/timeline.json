@@ -7,6 +7,35 @@
   },
   "entries": [
     {
+      "id": "system-health-dashboard",
+      "type": "project",
+      "title": "System, a personal health dashboard",
+      "organisation": "Personal project",
+      "location": "Eindhoven, Netherlands",
+      "startDate": "2026-07-11",
+      "endDate": null,
+      "summary": "A single-user dashboard pulling diet, tasks, workouts and sleep into one place. React and TypeScript in an npm-workspaces monorepo, with a shared types package keeping the client and the planned Express/Prisma API in step. Roughly 7,000 lines across 66 source files.",
+      "highlights": [
+        "Wrote a full-page route transition that reveals the incoming screen along a noise-warped wavefront expanding from the click point. Three-octave value noise warps a distance field into an arrival value per texel, and one scalar front animates outward against a canvas-generated mask. Caching lattice corners per row and dropping Math.hypot for sqrt made the field 3.4 times faster, for bit-identical output.",
+        "Built the 3D intro with react-three-fiber using a real extruded, bevelled glyph rather than stacked CSS layers, which look solid head-on but collapse to a sliver mid-rotation. Tuned the spin through a damped-oscillator step response before settling on a monotonic quartic ease.",
+        "Parsed the weekly meal plan out of a spreadsheet by unzipping the .xlsx and reading the sheet XML directly, with no library. Meals resolve by time of day, and ingredients scale by servings divided by each recipe's own yield, since several make three portions rather than one.",
+        "Integrated Open Food Facts for grocery lookup. Its index matches whole words, so a half-typed \"snick\" finds nothing; a brand-prefix wildcard query runs alongside the literal one and the two are interleaved. Results are filtered to English and Dutch, ranked to put Albert Heijn, Jumbo and Lidl first, and scored against their own macros to drop entries where a per-bar figure was typed into a per-100 g field.",
+        "Added barcode scanning through the native BarcodeDetector where available, lazy-loading a ZXing fallback only for browsers without it, so most users never download the decoder.",
+        "Audited the plan's macros against each recipe's published nutrition and found four rows disagreeing, all the same dish taken without protein powder, exactly 78 kcal and 16 g of protein below the source.",
+        "Kept every health record out of version control: the real plan is a generated, git-ignored module with a committed example beside it, so a fresh clone still builds."
+      ],
+      "tags": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "Vite",
+        "Canvas / WebGL",
+        "REST APIs",
+        "Data Visualisation",
+        "Git"
+      ]
+    },
+    {
       "id": "elephant-goes-fishing",
       "type": "project",
       "title": "Elephant goes Fishing, a Java game",
