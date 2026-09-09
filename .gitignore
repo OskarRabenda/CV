@@ -23,3 +23,6 @@ Thumbs.db
 
 # agent working files
 skill-observations/
+
+# generated CV export
+/Oskar-Rabenda-CV.pdf

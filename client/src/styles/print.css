@@ -1,0 +1,116 @@
+/*
+ * Paper is not a screen: it is always light, it has page breaks, and nothing
+ * on it can be clicked. The most important rule here is the first one --
+ * entries are hidden until scrolled into view, so without it a printed copy
+ * comes out almost blank.
+ */
+
+@media print {
+  /* ":root:root" on purpose. Vite inlines this file at the @import, which puts
+     it above the base :root block in global.css -- and a media query adds no
+     specificity, so a plain :root here would lose on source order. */
+  :root:root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --border: #cccccc;
+    --border-strong: #999999;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-subtle: #555555;
+    --accent: #000000;
+    --accent-soft: transparent;
+  }
+
+  @page {
+    margin: 14mm 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 10.5pt;
+  }
+
+  /* Reveal-on-scroll never runs for a print job. Force every entry visible. */
+  .entry,
+  .entry.is-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Video buttons cannot be pressed on paper. */
+  .media {
+    display: none;
+  }
+
+  .hero {
+    padding: 0 0 var(--space-6);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .hero__name {
+    font-size: 24pt;
+  }
+
+  .hero__headline {
+    font-size: 12pt;
+    color: var(--text-muted);
+  }
+
+  .timeline {
+    padding: var(--space-6) 0 0;
+  }
+
+  .timeline__inner,
+  .hero__inner,
+  .footer__inner {
+    max-width: none;
+  }
+
+  /* Keep a card whole rather than splitting it across two sheets. */
+  .entry {
+    padding-bottom: var(--space-6);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .entry__card {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .entry__title {
+    font-size: 12pt;
+  }
+
+  .entry__dot {
+    background: #ffffff;
+    border-color: var(--border-strong);
+  }
+
+  .entry__tag {
+    background: #ffffff;
+    border-color: var(--border);
+  }
+
+  .footer {
+    padding: var(--space-6) 0 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .footer__prompt {
+    font-size: 12pt;
+  }
+
+  /* Links are dead on paper, so spell the address out once. */
+  .footer__links a::after {
+    content: ' (' attr(href) ')';
+    font-size: 8pt;
+    color: var(--text-subtle);
+  }
+}

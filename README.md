@@ -120,6 +120,24 @@ npm start
 which serves both the API and that build on **http://localhost:4000** — one
 process, one port. Set `PORT` to change it.
 
+## Exporting a PDF
+
+```bash
+npm run pdf
+```
+
+Builds the site and renders it to `Oskar-Rabenda-CV.pdf` in the project root,
+using whichever Chrome or Edge is already installed. The file is git-ignored, so
+regenerate it whenever the timeline changes rather than keeping a stale copy.
+
+The layout comes from [`client/src/styles/print.css`](client/src/styles/print.css),
+which is also what the browser's own Print to PDF uses — so Ctrl+P on the live
+site gives the same result. It forces the light palette, drops the video
+buttons, and keeps each card whole rather than splitting one across two sheets.
+
+Its first rule is the one that matters: entries are hidden until scrolled into
+view, so without overriding that a printed copy comes out almost blank.
+
 ## Deploying to Vercel
 
 The repository is ready to import as-is. In Vercel, **Add New Project**, pick this
@@ -171,7 +189,7 @@ cv/
 │       ├── data/           timeline.json  <- your content
 │       ├── lib/            loading, validation, sorting
 │       └── routes/
-├── scripts/                build-time static export
+├── scripts/                static export + PDF export
 ├── vercel.json             deployment config
 └── docs/superpowers/specs/ design document
 ```
