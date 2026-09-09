@@ -30,3 +30,7 @@
   max-width: 40rem;
   color: var(--text-muted);
 }
+
+.hero__print-note {
+  display: none;
+}

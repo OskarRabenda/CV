@@ -36,6 +36,8 @@ export default function EntryVideo({ media, title }) {
         {isOpen ? 'Hide video' : label}
       </button>
 
+      <p className="media__print-note">Video walkthrough available on the website.</p>
+
       <div className="media__panel" id={panelId} hidden={!isOpen}>
         {isOpen && (
           <figure className="media__figure">

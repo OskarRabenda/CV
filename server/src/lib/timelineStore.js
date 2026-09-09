@@ -20,6 +20,17 @@ function validate(data) {
   if (!data.profile || typeof data.profile !== 'object') {
     throw new Error('timeline.json is missing a "profile" object')
   }
+  const site = data.profile.website
+  if (site != null) {
+    if (typeof site !== 'string') {
+      throw new Error('profile.website must be a string')
+    }
+    if (!site.startsWith('http://') && !site.startsWith('https://')) {
+      throw new Error(
+        `profile.website is "${site}", which must start with http:// or https:// -- it is printed as a link on the PDF`
+      )
+    }
+  }
   if (!Array.isArray(data.entries)) {
     throw new Error('timeline.json is missing an "entries" array')
   }

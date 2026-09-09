@@ -40,9 +40,35 @@
     transition: none !important;
   }
 
-  /* Video buttons cannot be pressed on paper. */
-  .media {
+  /* A button cannot be pressed on paper, so swap it for a line of text
+     saying the footage exists and where to find it. */
+  .media__toggle,
+  .media__panel {
     display: none;
+  }
+
+  .media {
+    margin-top: var(--space-2);
+  }
+
+  .media__print-note {
+    display: block;
+    font-size: 8.5pt;
+    font-style: italic;
+    color: var(--text-subtle);
+  }
+
+  .hero__print-note {
+    display: block;
+    margin-top: var(--space-4);
+    font-size: 9pt;
+    color: var(--text-muted);
+  }
+
+  .hero__print-note a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
   }
 
   .hero {

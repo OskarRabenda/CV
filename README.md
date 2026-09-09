@@ -138,6 +138,14 @@ buttons, and keeps each card whole rather than splitting one across two sheets.
 Its first rule is the one that matters: entries are hidden until scrolled into
 view, so without overriding that a printed copy comes out almost blank.
 
+Because a PDF cannot carry the videos, the print layout adds two pointers that
+are invisible on screen: a line under your name saying how many projects have
+footage and linking to the live site, and a note on each card that has a video.
+Both come from `profile.website` in `timeline.json`, and the count is derived
+from the data, so neither goes stale. Set `profile.website` to a full
+`https://` address or the build fails — a dead link on a printed CV is not
+something to discover after sending it.
+
 ## Deploying to Vercel
 
 The repository is ready to import as-is. In Vercel, **Add New Project**, pick this

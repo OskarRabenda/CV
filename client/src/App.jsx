@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <>
-      <Hero profile={profile} />
+      <Hero profile={profile} videoCount={entries.filter((entry) => entry.media).length} />
 
       <main className="timeline">
         <div className="timeline__inner">

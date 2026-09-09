@@ -227,3 +227,9 @@
   font-size: var(--text-xs);
   color: var(--text-subtle);
 }
+
+/* Print-only pointer to the live site; hidden on screen, where the reader is
+   already looking at the thing it points to. */
+.media__print-note {
+  display: none;
+}
