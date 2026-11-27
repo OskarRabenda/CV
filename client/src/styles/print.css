@@ -1,48 +1,58 @@
 /*
  * Paper is not a screen: it is always light, it has page breaks, and nothing
- * on it can be clicked. The page keeps its margin line and years, smaller.
+ * on it can be clicked. The map stays (it is the best summary of the CV) and
+ * the folded highlights all print.
  */
 
 @media print {
   /* ":root:root:root" on purpose. Vite inlines this file at the @import, above
      the theme blocks in global.css, and a media query adds no specificity --
-     so this must outrank :root[data-theme='dark'] outright. Paper is light. */
+     so this must outrank :root[data-theme='dark'] outright. */
   :root:root:root {
-    --paper: #ffffff;
+    --page: #ffffff;
+    --surface: #ffffff;
     --ink: #000000;
-    --graphite: #333333;
+    --muted: #333333;
     --faint: #555555;
-    --rule: #cccccc;
-    --margin-line: #d98a95;
-    --pen: #000000;
-    --pen-soft: transparent;
-    --margin: 6rem;
-    --gutter: 1.25rem;
-    --measure: none;
+    --line: #d5d8de;
+    --line-strong: #b0b5be;
+    --band: #ffffff;
+    --band-ink: #000000;
+    --band-muted: #555555;
+    --band-line: #e3e6eb;
+    --project: #148a68;
+    --work: #b77708;
+    --education: #5163e6;
+    --project-band: #148a68;
+    --work-band: #c98a1a;
+    --education-band: #5163e6;
+    --content: none;
   }
 
   @page {
-    margin: 14mm 14mm 16mm 10mm;
+    margin: 13mm 13mm 15mm;
   }
 
   html,
   body {
-    background: #ffffff;
-    color: #000000;
-    font-size: 10pt;
+    font-size: 9.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
-  .page {
-    max-width: none;
-    padding: 0;
+  .band__inner,
+  .content {
+    padding-inline: 0;
   }
 
-  .page::before {
-    left: var(--margin);
+  .theme-toggle,
+  .entry__more,
+  .shot__badge {
+    display: none;
   }
 
-  .hero {
-    padding: 0 0 var(--space-6);
+  .hero__inner {
+    padding: 0 0 var(--space-4);
   }
 
   .hero__name {
@@ -51,7 +61,6 @@
 
   .hero__headline {
     margin-top: var(--space-2);
-    max-width: none;
     font-size: 12pt;
   }
 
@@ -59,106 +68,108 @@
     display: block;
     margin-top: var(--space-3);
     font-size: 9pt;
-    color: var(--graphite);
+    color: var(--band-muted);
   }
 
   .hero__print-note a {
-    color: var(--ink);
+    color: var(--band-ink);
     font-weight: 600;
   }
 
-  .timeline {
-    padding-bottom: 0;
+  .map {
+    --label-w: 12rem;
+    margin-top: var(--space-6);
+    break-inside: avoid;
   }
 
-  .year {
-    padding-top: var(--space-4);
+  .map__link {
+    min-height: 1.35rem;
+  }
+
+  .timeline {
+    padding-block: var(--space-4) 0;
+  }
+
+  .year + .year {
+    margin-top: var(--space-6);
   }
 
   .year__label {
+    margin-bottom: var(--space-4);
+    font-size: 14pt;
+    break-after: avoid;
+  }
+
+  .year__entries {
+    gap: var(--space-6);
+  }
+
+  .entry--featured {
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .entry--featured .entry__media {
     position: static;
-    font-size: 17pt;
+  }
+
+  .entry--featured .entry__title,
+  .entry--compact .entry__title {
+    font-size: 12pt;
+  }
+
+  .entry--compact {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .entry__highlights .is-folded {
+    display: list-item;
   }
 
   /* Long entries may run onto the next sheet, or the pages fill half-empty.
-     What must not split: an entry's heading from its first lines, or a bullet. */
-  .entry {
-    padding-bottom: var(--space-6);
-  }
-
+     What must not split: a heading from its first lines, or a bullet. */
   .entry__meta,
   .entry__title,
   .entry__organisation {
     break-after: avoid;
-    page-break-after: avoid;
   }
 
   .entry__summary,
   .entry__highlights li,
-  .entry__tags {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .entry__dot {
-    top: 0.2rem;
-  }
-
-  .entry__title {
-    margin-top: var(--space-1);
-    font-size: 12pt;
-  }
-
-  .entry__summary {
-    margin-top: var(--space-2);
-  }
-
-  .entry__highlights {
-    margin-top: var(--space-2);
-  }
-
-  .entry__highlights li {
-    margin-top: var(--space-1);
-  }
-
   .entry__tags,
-  .entry__actions {
-    margin-top: var(--space-2);
+  .shot {
+    break-inside: avoid;
   }
 
-  /* A button cannot be pressed on paper, so swap it for a line of text
-     saying the footage exists and where to find it. */
-  .media__toggle,
-  .media__panel,
-  .theme-toggle {
-    display: none;
-  }
-
-  .media__print-note {
+  .shot__print-note {
     display: block;
-    font-size: 8.5pt;
+    margin-top: var(--space-1);
+    font-size: 8pt;
     font-style: italic;
     color: var(--faint);
   }
 
-  .footer {
-    padding: var(--space-4) 0 0;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
   .footer__inner {
-    padding-top: var(--space-4);
+    padding: var(--space-6) 0 0;
+    border-top: 1px solid var(--line);
+    break-inside: avoid;
   }
 
   .footer__prompt {
     font-size: 12pt;
   }
 
-  /* Links are dead on paper, so spell the address out once. */
+  .footer__email {
+    font-size: 10pt;
+  }
+
+  .footer__note {
+    margin-top: var(--space-4);
+  }
+
   .footer__links a::after {
     content: ' (' attr(href) ')';
     font-size: 8pt;
-    color: var(--faint);
   }
 }

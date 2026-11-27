@@ -1,0 +1,136 @@
+/*
+ * The experience map: a label column, then a time track. Year gridlines and
+ * the Today line sit in one overlay across all rows.
+ */
+
+.map {
+  --label-w: 15rem;
+  --gap: var(--space-6);
+  position: relative;
+  margin-top: var(--space-16);
+  padding-bottom: var(--space-8);
+}
+
+.map__axis {
+  position: relative;
+  height: var(--space-8);
+  margin-left: calc(var(--label-w) + var(--gap));
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--band-muted);
+}
+
+.map__year {
+  position: absolute;
+  top: 0;
+  padding-left: var(--space-2);
+}
+
+.map__grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--label-w) + var(--gap));
+  right: 0;
+  pointer-events: none;
+}
+
+.map__gridline {
+  position: absolute;
+  top: 0;
+  bottom: var(--space-8);
+  width: 1px;
+  background: var(--band-line);
+}
+
+.map__today {
+  position: absolute;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  border-left: 1px dashed var(--band-muted);
+}
+
+.map__today-label {
+  position: absolute;
+  bottom: calc(-1 * var(--space-6));
+  right: var(--space-2);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--band-muted);
+}
+
+.map__group + .map__group {
+  margin-top: var(--space-4);
+}
+
+.map__group-label {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--kind-band);
+}
+
+.map__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map__link {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: center;
+  min-height: 1.75rem;
+  color: var(--band-ink);
+  text-decoration: none;
+}
+
+.map__label {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.map__track {
+  position: relative;
+  height: 0.75rem;
+}
+
+.map__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 6px;
+  background: var(--kind-band);
+  border-radius: 2px;
+}
+
+.map__link:hover .map__label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.map__link:hover .map__bar {
+  box-shadow: 0 0 0 2px var(--band), 0 0 0 3px var(--kind-band);
+}
+
+/* Narrow screens: the label moves above its bar. */
+@media (max-width: 40rem) {
+  .map {
+    --label-w: 0px;
+    --gap: 0px;
+    margin-top: var(--space-12);
+  }
+
+  .map__link {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+    padding-block: var(--space-1);
+  }
+
+  .map__label {
+    font-size: var(--text-xs);
+  }
+}

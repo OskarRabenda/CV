@@ -17,7 +17,7 @@ function groupByStartYear(entries) {
 
 export default function Timeline({ entries }) {
   if (entries.length === 0) {
-    return <p className="timeline__empty page__text">No entries yet.</p>
+    return <p className="timeline__empty">No entries yet.</p>
   }
 
   return groupByStartYear(entries).map(({ year, entries: yearEntries }) => (

@@ -1,18 +1,17 @@
 @import './hero.css';
+@import './map.css';
 @import './timeline.css';
 @import './footer.css';
 @import './print.css';
 
 /*
- * A ruled notebook page.
+ * A dark band opens and closes the page. The opening band holds the
+ * experience map: every entry on one time axis, coloured by kind. Colour
+ * means kind everywhere it appears -- teal projects, amber work, periwinkle
+ * education -- and nothing else is coloured.
  *
- * One rose margin line runs down the whole page. Years sit to its left, like
- * the dates in a lab logbook; everything you read sits to its right. Ballpoint
- * blue marks the only things you can act on.
- *
- * Type    Schibsted Grotesk, one family, static weights 400-700 (a variable
- *         font prints to PDF as Type 3 drawings, which ATS parsers can't read).
- *         8 steps on a 1.25 ratio.
+ * Type    Schibsted Grotesk, static weights 400-700 (a variable font prints
+ *         to PDF as Type 3 drawings, which ATS parsers cannot read).
  * Space   a 4px grid.
  * Colour  every text token clears WCAG AA in both themes.
  */
@@ -23,11 +22,10 @@
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-md: 1.375rem;
+  --text-md: 1.3125rem;
   --text-lg: 1.75rem;
-  --text-xl: 2.75rem;
-  --text-display: clamp(2.75rem, 7vw, 4.25rem);
-  --text-year: clamp(2.5rem, 5vw, 4rem);
+  --text-xl: 2.25rem;
+  --text-display: clamp(2.75rem, 7vw, 4.5rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -39,52 +37,69 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  --radius-sm: 3px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
 
-  /* Light: a cool sheet of paper written on in navy ink. */
-  --paper: #f3f5f7;
-  --ink: #18203a;
-  --graphite: #4e5670;
-  --faint: #5f6782;
-  --rule: #d3d8e2;
-  --margin-line: #e0939d;
-  --pen: #1f45d8;
-  --pen-soft: rgba(31, 69, 216, 0.08);
+  --content: 72rem;
 
-  /* The margin sits this far from the page's left edge. */
-  --margin: 11rem;
-  --gutter: var(--space-8);
-  --measure: 42rem;
-  --page-width: calc(var(--margin) + var(--gutter) + var(--measure));
+  /* The page */
+  --page: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #151922;
+  --muted: #4f5767;
+  --faint: #626b7d;
+  --line: #e1e4ea;
+  --line-strong: #c3c9d4;
+
+  /* The bands: the same in both themes, a touch lifted in dark */
+  --band: #151922;
+  --band-ink: #f1f3f7;
+  --band-muted: #aab1c0;
+  --band-line: rgba(241, 243, 247, 0.12);
+
+  /* Kind colours, tuned for the surface they sit on */
+  --project: #148a68;
+  --work: #b77708;
+  --education: #5163e6;
+  --project-band: #3ccb9f;
+  --work-band: #f5b04a;
+  --education-band: #8f9cff;
+
+  --focus: #5163e6;
 
   color-scheme: light dark;
 }
 
-/* Dark: the same page under a desk lamp, midnight ink rather than black.
-   Follows the system unless the reader picked a theme with the toggle, which
-   sets data-theme on <html>. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #10162a;
-    --ink: #e6eaf4;
-    --graphite: #a3abc2;
-    --faint: #8790ab;
-    --rule: #2a3352;
-    --margin-line: #9c4a5c;
-    --pen: #8ea6ff;
-    --pen-soft: rgba(142, 166, 255, 0.12);
+    --page: #0f1218;
+    --surface: #171b23;
+    --ink: #e8ebf1;
+    --muted: #a7aebd;
+    --faint: #8f97a8;
+    --line: #262c38;
+    --line-strong: #3a4254;
+    --band: #1a1f2a;
+    --project: #3ccb9f;
+    --work: #f5b04a;
+    --education: #8f9cff;
+    --focus: #8f9cff;
   }
 }
 
 :root[data-theme='dark'] {
-  --paper: #10162a;
-  --ink: #e6eaf4;
-  --graphite: #a3abc2;
-  --faint: #8790ab;
-  --rule: #2a3352;
-  --margin-line: #9c4a5c;
-  --pen: #8ea6ff;
-  --pen-soft: rgba(142, 166, 255, 0.12);
+  --page: #0f1218;
+  --surface: #171b23;
+  --ink: #e8ebf1;
+  --muted: #a7aebd;
+  --faint: #8f97a8;
+  --line: #262c38;
+  --line-strong: #3a4254;
+  --band: #1a1f2a;
+  --project: #3ccb9f;
+  --work: #f5b04a;
+  --education: #8f9cff;
+  --focus: #8f9cff;
   color-scheme: dark;
 }
 
@@ -92,11 +107,19 @@
   color-scheme: light;
 }
 
-@media (max-width: 44rem) {
-  :root {
-    --margin: var(--space-4);
-    --gutter: var(--space-6);
-  }
+[data-type='project'] {
+  --kind: var(--project);
+  --kind-band: var(--project-band);
+}
+
+[data-type='work'] {
+  --kind: var(--work);
+  --kind-band: var(--work-band);
+}
+
+[data-type='education'] {
+  --kind: var(--education);
+  --kind-band: var(--education-band);
 }
 
 *,
@@ -117,7 +140,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--text-base);
@@ -141,37 +164,42 @@ a {
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--pen);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-/* The page and its margin line ---------------------------------------------- */
+.band :where(a, button):focus-visible {
+  outline-color: var(--band-ink);
+}
 
-.page {
-  position: relative;
-  max-width: var(--page-width);
-  margin: 0 auto;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout ----------------------------------------------------------------- */
+
+.band {
+  background: var(--band);
+  color: var(--band-ink);
+}
+
+.band__inner,
+.content {
+  max-width: var(--content);
+  margin-inline: auto;
   padding-inline: var(--space-6);
 }
 
-.page::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--space-6) + var(--margin));
-  width: 1px;
-  background: var(--margin-line);
-}
-
-/* Anything that reads sits right of the margin. */
-/* Margin, not padding, so a rule drawn on a text block starts at the text. */
-.page__text {
-  margin-left: calc(var(--margin) + var(--gutter));
-}
-
-/* Loading and error screens ------------------------------------------------ */
+/* Loading and error screens ---------------------------------------------- */
 
 .state {
   min-height: 100vh;
@@ -183,7 +211,7 @@ a {
   gap: var(--space-4);
   padding: var(--space-8);
   text-align: center;
-  color: var(--graphite);
+  color: var(--muted);
 }
 
 .state__title {
@@ -199,8 +227,8 @@ a {
   width: var(--space-8);
   height: var(--space-8);
   border-radius: 50%;
-  border: 2px solid var(--rule);
-  border-top-color: var(--pen);
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
   animation: spin 0.8s linear infinite;
 }
 
@@ -220,8 +248,8 @@ a {
   padding: var(--space-2) var(--space-6);
   font: inherit;
   font-weight: 600;
-  color: var(--paper);
-  background: var(--pen);
+  color: var(--page);
+  background: var(--ink);
   border: none;
   border-radius: var(--radius-sm);
   cursor: pointer;

@@ -65,6 +65,8 @@ this:
 | `summary`      | no       |                                                    |
 | `highlights`   | no       | Array of strings                                   |
 | `tags`         | no       | Array of strings                                   |
+| `shortTitle`   | no       | Label in the experience map                        |
+| `image`        | no       | `{ "src": "/media/images/...", "alt": "...", "width", "height" }` |
 | `link`         | no       | `{ "url": "https://...", "label": "Visit ..." }`    |
 | `media`        | no       | A video; see below                                 |
 
@@ -208,11 +210,13 @@ cv/
 
 - Light and dark themes follow the operating system setting. Every text colour
   clears WCAG AA contrast in both.
-- The layout is a ruled notebook page: one margin line down the page, years
-  in the margin (sticky while you read that year), entries to its right. A
-  filled dot means the entry is ongoing; a hollow one means it has ended.
-- Entries are grouped by the year they started. Below 44rem wide the year
-  becomes a sticky heading above its entries.
+- The opening band holds the experience map: every entry as a bar on one
+  time axis, grouped by kind, with a Today line. Each bar links to its entry.
+  Colour means kind everywhere: teal projects, amber work, periwinkle education.
+- An entry with an `image` is shown as a showcase, picture beside text; with
+  `media` as well, the picture is the play button. Other entries are compact
+  rows. Highlights past the third fold behind "Show N more" (print shows all).
+- `shortTitle` is the label in the map; it falls back to `title`.
 - Schibsted Grotesk is self-hosted from `@fontsource` in static weights. A
   variable font prints to PDF as Type 3 drawings, which ATS parsers cannot
   read, so do not swap it for the variable package.
