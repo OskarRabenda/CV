@@ -81,6 +81,18 @@ function validate(data) {
         }
       }
     }
+    if (entry.link != null) {
+      const link = entry.link
+      if (typeof link !== 'object' || Array.isArray(link)) {
+        throw new Error(`${where} has a "link" value that is not an object`)
+      }
+      if (typeof link.url !== 'string' || !(link.url.startsWith('https://') || link.url.startsWith('http://'))) {
+        throw new Error(`${where} has link.url "${link.url}", which must start with http:// or https://`)
+      }
+      if (typeof link.label !== 'string' || link.label.trim() === '') {
+        throw new Error(`${where} has a "link" but no "label" to show`)
+      }
+    }
     if (seen.has(entry.id)) {
       throw new Error(`${where} repeats the id "${entry.id}", which must be unique`)
     }
@@ -105,6 +117,7 @@ function normalise(entry) {
     highlights: entry.highlights ?? [],
     tags: entry.tags ?? [],
     media: entry.media ?? null,
+    link: entry.link ?? null,
   }
 }
 

@@ -8,6 +8,32 @@
   },
   "entries": [
     {
+      "id": "finenotes",
+      "type": "project",
+      "title": "FineNotes",
+      "organisation": "Open-source plugin for Obsidian",
+      "startDate": "2026-10-06",
+      "endDate": null,
+      "summary": "Co-developer of a handwriting notebook plugin for Obsidian: real pages, paper templates, PDF annotation and handwriting recognition that runs on the device, for any stylus.",
+      "highlights": [
+        "Built the interface-language system and translated FineNotes into 42 languages.",
+        "Added boards with named frames that embed in notes, a Home library for notebooks, and an e-ink mode for Boox tablets.",
+        "Second-largest contributor, with 200+ commits. 5,400+ downloads, in the top 3% of Obsidian plugins by weekly downloads."
+      ],
+      "tags": [
+        "TypeScript",
+        "Obsidian API",
+        "Canvas",
+        "Internationalisation",
+        "Vitest",
+        "Open source"
+      ],
+      "link": {
+        "url": "https://finenotes.app",
+        "label": "Visit finenotes.app"
+      }
+    },
+    {
       "id": "data-structures-visualiser",
       "type": "project",
       "title": "Data Structures Visualiser, a JavaFX study tool",
