@@ -47,8 +47,17 @@
 
   .theme-toggle,
   .entry__more,
-  .shot__badge {
+  .shot__badge,
+  .preview,
+  .map__cursor,
+  .map__cursor-label {
     display: none;
+  }
+
+  .map__bar,
+  .map__today,
+  .map__bar[data-ongoing='true']::after {
+    animation: none;
   }
 
   .hero__inner {

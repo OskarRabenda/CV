@@ -81,7 +81,7 @@
   grid-template-columns: var(--label-w) minmax(0, 1fr);
   column-gap: var(--gap);
   align-items: center;
-  min-height: 1.75rem;
+  min-height: 1.875rem;
   color: var(--band-ink);
   text-decoration: none;
 }
@@ -95,7 +95,7 @@
 
 .map__track {
   position: relative;
-  height: 0.75rem;
+  height: 0.875rem;
 }
 
 .map__bar {
@@ -107,13 +107,106 @@
   border-radius: 2px;
 }
 
-.map__link:hover .map__label {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+/* Opening sequence: bars grow in the order they started, then Today draws. */
+.map__bar {
+  transform-origin: left center;
+  animation: map-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
 }
 
-.map__link:hover .map__bar {
+.map__today {
+  transform-origin: top center;
+  animation: map-draw 0.5s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Still running: a slow pulse where the bar meets Today. */
+.map__bar[data-ongoing='true']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--kind-band);
+  border-radius: 50%;
+  animation: map-pulse 2.4s ease-out infinite;
+  animation-delay: 1.4s;
+}
+
+@keyframes map-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--kind-band) 60%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@keyframes map-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes map-draw {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+/* Scrubbing: a cursor follows the mouse; what ran at that moment stays lit. */
+.map__row {
+  transition: opacity 0.15s ease;
+}
+
+.map[data-cursor='true'] .map__row:not([data-lit='true']):not([data-focused='true']),
+.map[data-cursor='false'][data-focus='true'] .map__row:not([data-focused='true']) {
+  opacity: 0.32;
+}
+
+.map__row[data-focused='true'] .map__label {
+  font-weight: 600;
+}
+
+.map__row[data-focused='true'] .map__bar {
   box-shadow: 0 0 0 2px var(--band), 0 0 0 3px var(--kind-band);
+}
+
+.map__cursor {
+  position: absolute;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  width: 1px;
+  background: var(--band-ink);
+}
+
+.map__cursor-label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  padding: 0 var(--space-2);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--band-ink);
+  background: var(--band);
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map__bar,
+  .map__today,
+  .map__bar[data-ongoing='true']::after {
+    animation: none;
+  }
+
+  .map__row {
+    transition: none;
+  }
 }
 
 /* Narrow screens: the label moves above its bar. */

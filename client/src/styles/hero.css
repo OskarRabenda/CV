@@ -27,6 +27,115 @@
   display: none;
 }
 
+.hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* Preview of the entry the map points at -------------------------------- */
+
+/* Shrinks before it wraps, so it sits beside the name on most screens. */
+.preview {
+  flex: 1 1 24rem;
+  max-width: 36rem;
+}
+
+.preview__card {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  height: 9.5rem;
+  overflow: hidden;
+  background: var(--band-raised);
+  border: 1px solid var(--band-line);
+  border-radius: var(--radius-md);
+  animation: preview-in 0.2s ease-out;
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.preview__visual {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--kind-band) 14%, var(--band-raised));
+  border-right: 1px solid var(--band-line);
+}
+
+.preview__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.preview__span {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--kind-band);
+}
+
+.preview__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.preview__kind {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--kind-band);
+}
+
+.preview__title {
+  overflow: hidden;
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.preview__when {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--band-muted);
+}
+
+.preview__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--band-muted);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview__card {
+    animation: none;
+  }
+}
+
+/* No hover on touch screens, and no room: the map alone tells the story. */
+@media (max-width: 52rem) {
+  .preview {
+    display: none;
+  }
+}
+
 /* Light / dark switch, top right of the band. */
 .theme-toggle {
   position: absolute;
