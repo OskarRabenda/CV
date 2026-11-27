@@ -60,9 +60,11 @@
   color-scheme: light dark;
 }
 
+/* Dark: the same page under a desk lamp, midnight ink rather than black.
+   Follows the system unless the reader picked a theme with the toggle, which
+   sets data-theme on <html>. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark: the same page under a desk lamp, midnight ink rather than black. */
+  :root:not([data-theme='light']) {
     --paper: #10162a;
     --ink: #e6eaf4;
     --graphite: #a3abc2;
@@ -72,6 +74,22 @@
     --pen: #8ea6ff;
     --pen-soft: rgba(142, 166, 255, 0.12);
   }
+}
+
+:root[data-theme='dark'] {
+  --paper: #10162a;
+  --ink: #e6eaf4;
+  --graphite: #a3abc2;
+  --faint: #8790ab;
+  --rule: #2a3352;
+  --margin-line: #9c4a5c;
+  --pen: #8ea6ff;
+  --pen-soft: rgba(142, 166, 255, 0.12);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 @media (max-width: 44rem) {

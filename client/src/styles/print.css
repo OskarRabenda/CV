@@ -4,10 +4,10 @@
  */
 
 @media print {
-  /* ":root:root" on purpose. Vite inlines this file at the @import, which puts
-     it above the base :root block in global.css -- and a media query adds no
-     specificity, so a plain :root here would lose on source order. */
-  :root:root {
+  /* ":root:root:root" on purpose. Vite inlines this file at the @import, above
+     the theme blocks in global.css, and a media query adds no specificity --
+     so this must outrank :root[data-theme='dark'] outright. Paper is light. */
+  :root:root:root {
     --paper: #ffffff;
     --ink: #000000;
     --graphite: #333333;
@@ -129,7 +129,8 @@
   /* A button cannot be pressed on paper, so swap it for a line of text
      saying the footage exists and where to find it. */
   .media__toggle,
-  .media__panel {
+  .media__panel,
+  .theme-toggle {
     display: none;
   }
 

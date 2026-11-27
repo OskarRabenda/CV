@@ -1,3 +1,5 @@
+import ThemeToggle from './ThemeToggle.jsx'
+
 export default function Hero({ profile, videoCount = 0 }) {
   const { name, headline, intro, website } = profile
   const bare = (website ?? '').replace('https://', '').replace('http://', '')
@@ -5,6 +7,7 @@ export default function Hero({ profile, videoCount = 0 }) {
 
   return (
     <header className="hero page">
+      <ThemeToggle />
       <div className="page__text">
         <h1 className="hero__name">{name}</h1>
         <p className="hero__headline">{headline}</p>
