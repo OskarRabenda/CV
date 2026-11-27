@@ -60,6 +60,35 @@
     animation: none;
   }
 
+  /* On paper the map is just the map: no tablet, no tilt. */
+  .tablet {
+    margin: var(--space-6) 0 0;
+    perspective: none;
+  }
+
+  .tablet__body,
+  .tablet__screen {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    animation: none;
+  }
+
+  .tablet__screen {
+    overflow: visible;
+  }
+
+  .tablet__camera,
+  .tablet__screen::after {
+    display: none;
+  }
+
+  .tablet .map {
+    --map-bg: #ffffff;
+  }
+
   .hero__inner {
     padding: 0 0 var(--space-4);
   }

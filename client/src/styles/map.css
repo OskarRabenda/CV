@@ -132,7 +132,7 @@
   background: var(--kind-band);
   border-radius: 50%;
   animation: map-pulse 2.4s ease-out infinite;
-  animation-delay: 1.4s;
+  animation-delay: 2.2s;
 }
 
 @keyframes map-pulse {
@@ -174,7 +174,7 @@
 }
 
 .map__row[data-focused='true'] .map__bar {
-  box-shadow: 0 0 0 2px var(--band), 0 0 0 3px var(--kind-band);
+  box-shadow: 0 0 0 2px var(--map-bg, var(--band)), 0 0 0 3px var(--kind-band);
 }
 
 .map__cursor {
@@ -193,7 +193,7 @@
   font-weight: 600;
   white-space: nowrap;
   color: var(--band-ink);
-  background: var(--band);
+  background: var(--map-bg, var(--band));
   transform: translateX(-50%);
 }
 

@@ -7,6 +7,9 @@ const KINDS = [
   { type: 'education', label: 'Education' },
 ]
 
+// Bars start growing once the tablet has settled into place (see tablet.css).
+const MAP_DELAY = 0.9
+
 const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 function startOf(date) {
@@ -76,7 +79,7 @@ export default function ExperienceMap({ entries, focusId, onFocusChange }) {
     onFocusChange(null)
   }
 
-  const todayDelay = 0.25 + entries.length * 0.06
+  const todayDelay = MAP_DELAY + entries.length * 0.06
 
   return (
     <div
@@ -140,7 +143,7 @@ export default function ExperienceMap({ entries, focusId, onFocusChange }) {
                           style={{
                             left: at(start),
                             width: `calc(${at(end)} - ${at(start)})`,
-                            '--delay': `${0.25 + rank.get(entry.id) * 0.06}s`,
+                            '--delay': `${MAP_DELAY + rank.get(entry.id) * 0.06}s`,
                           }}
                         />
                       </span>

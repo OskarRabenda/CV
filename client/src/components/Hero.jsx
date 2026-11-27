@@ -35,7 +35,15 @@ export default function Hero({ profile, entries }) {
           <EntryPreview entry={focused ?? entries[0]} isLatest={!focused} />
         </div>
 
-        <ExperienceMap entries={entries} focusId={focusId} onFocusChange={setFocusId} />
+        {/* The map on a tilted tablet; it straightens to face you when you use it. */}
+        <div className="tablet">
+          <div className="tablet__body">
+            <span className="tablet__camera" aria-hidden="true" />
+            <div className="tablet__screen">
+              <ExperienceMap entries={entries} focusId={focusId} onFocusChange={setFocusId} />
+            </div>
+          </div>
+        </div>
       </div>
     </header>
   )
