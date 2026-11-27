@@ -93,6 +93,26 @@ function validate(data) {
         throw new Error(`${where} has a "link" but no "label" to show`)
       }
     }
+    if (entry.shortTitle != null && (typeof entry.shortTitle !== 'string' || entry.shortTitle.trim() === '')) {
+      throw new Error(`${where} has a shortTitle that is not a non-empty string`)
+    }
+    if (entry.image != null) {
+      const image = entry.image
+      if (typeof image !== 'object' || Array.isArray(image)) {
+        throw new Error(`${where} has an "image" value that is not an object`)
+      }
+      if (typeof image.src !== 'string' || image.src[0] !== '/') {
+        throw new Error(`${where} has image.src "${image.src}", which must start with "/" -- files live in client/public`)
+      }
+      if (typeof image.alt !== 'string' || image.alt.trim() === '') {
+        throw new Error(`${where} has an image with no "alt" text describing it`)
+      }
+      for (const side of ['width', 'height']) {
+        if (image[side] != null && !(Number.isInteger(image[side]) && image[side] > 0)) {
+          throw new Error(`${where} has an image.${side} that is not a positive whole number`)
+        }
+      }
+    }
     if (seen.has(entry.id)) {
       throw new Error(`${where} repeats the id "${entry.id}", which must be unique`)
     }
@@ -118,6 +138,8 @@ function normalise(entry) {
     tags: entry.tags ?? [],
     media: entry.media ?? null,
     link: entry.link ?? null,
+    image: entry.image ?? null,
+    shortTitle: entry.shortTitle ?? entry.title,
   }
 }
 

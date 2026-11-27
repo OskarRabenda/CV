@@ -31,6 +31,13 @@
       "link": {
         "url": "https://finenotes.app",
         "label": "Visit finenotes.app"
+      },
+      "shortTitle": "FineNotes",
+      "image": {
+        "src": "/media/images/finenotes.webp",
+        "alt": "A FineNotes notebook: the page sidebar beside a handwritten page about the cell, with a labelled diagram.",
+        "width": 1280,
+        "height": 835
       }
     },
     {
@@ -64,6 +71,13 @@
         "src": "/media/data-structures-visualiser.mp4",
         "label": "Watch the visualiser",
         "caption": "Stepping through an operation on the canvas beside the pseudo-code trace."
+      },
+      "shortTitle": "Data Structures Visualiser",
+      "image": {
+        "src": "/media/images/data-structures-visualiser.webp",
+        "alt": "The visualiser showing a red-black tree after a Maximum operation, beside its operation controls.",
+        "width": 1264,
+        "height": 558
       }
     },
     {
@@ -98,6 +112,13 @@
         "src": "/media/personal-health-dashboard.mp4",
         "label": "Watch the dashboard",
         "caption": "The dashboard in use, including the route transition and the 3D intro."
+      },
+      "shortTitle": "Personal health dashboard",
+      "image": {
+        "src": "/media/images/personal-health-dashboard.webp",
+        "alt": "The dashboard's diet view: the next meal, a calorie ring and protein, carb and fat bars.",
+        "width": 1264,
+        "height": 506
       }
     },
     {
@@ -129,6 +150,13 @@
         "src": "/media/elephant-goes-fishing.mp4",
         "label": "Watch the game",
         "caption": "Charging the rod, casting, and reeling a fish in."
+      },
+      "shortTitle": "Elephant goes Fishing",
+      "image": {
+        "src": "/media/images/elephant-goes-fishing.webp",
+        "alt": "The pixel-art elephant casting a line from its boat over a sea full of fish.",
+        "width": 1280,
+        "height": 558
       }
     },
     {
@@ -149,7 +177,8 @@
         "Risk Management",
         "Security Frameworks",
         "SIEM"
-      ]
+      ],
+      "shortTitle": "Manage Security Risks"
     },
     {
       "id": "coursera-foundations-of-cybersecurity",
@@ -169,7 +198,8 @@
         "Cybersecurity",
         "Security Ethics",
         "Threat Analysis"
-      ]
+      ],
+      "shortTitle": "Foundations of Cybersecurity"
     },
     {
       "id": "physics-extended-essay-research",
@@ -191,7 +221,8 @@
         "Experimental Design",
         "Data Analysis",
         "Data Loggers"
-      ]
+      ],
+      "shortTitle": "Physics research"
     },
     {
       "id": "pykmc-internship-moderator",
@@ -214,7 +245,8 @@
         "Anti-Cheat",
         "Player Support",
         "Teamwork"
-      ]
+      ],
+      "shortTitle": "Moderator at Pykmc.pl"
     },
     {
       "id": "video-editing-self-learn",
@@ -234,7 +266,8 @@
         "Adobe Premiere Pro",
         "Video Editing",
         "Motion Graphics"
-      ]
+      ],
+      "shortTitle": "Video editing"
     },
     {
       "id": "giganci-hacking-cybersecurity",
@@ -259,7 +292,8 @@
         "HTML",
         "CSS",
         "JavaScript"
-      ]
+      ],
+      "shortTitle": "Hacking and Cybersecurity"
     },
     {
       "id": "giganci-csharp-course",
@@ -279,7 +313,8 @@
         "C#",
         "Algorithmic Thinking",
         "Software Basics"
-      ]
+      ],
+      "shortTitle": "C# course"
     }
   ]
 }
