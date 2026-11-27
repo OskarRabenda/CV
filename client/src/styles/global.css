@@ -70,6 +70,10 @@
 
   --focus: #5163e6;
 
+  --scroll-thumb: #c3c9d4;
+  --scroll-thumb-hover: #8d95a5;
+  --scroll-thumb-active: #151922;
+
   color-scheme: light dark;
 }
 
@@ -89,6 +93,9 @@
     --work: #f5b04a;
     --education: #8f9cff;
     --focus: #8f9cff;
+    --scroll-thumb: #343c4d;
+    --scroll-thumb-hover: #4f5a70;
+    --scroll-thumb-active: #a7aebd;
   }
 }
 
@@ -107,6 +114,9 @@
   --work: #f5b04a;
   --education: #8f9cff;
   --focus: #8f9cff;
+  --scroll-thumb: #343c4d;
+  --scroll-thumb-hover: #4f5a70;
+  --scroll-thumb-active: #a7aebd;
   color-scheme: dark;
 }
 
@@ -190,6 +200,44 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Scrollbar --------------------------------------------------------------- */
+
+/* A slim pill floating in a track the colour of the page. Chrome, Edge and
+   Safari take the -webkit- rules (which allow the rounded, inset thumb);
+   Firefox, which has no such pseudo-elements, takes scrollbar-color. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--page);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  background: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 4px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-active);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--scroll-thumb) var(--page);
+    scrollbar-width: thin;
+  }
 }
 
 /* Layout ----------------------------------------------------------------- */
