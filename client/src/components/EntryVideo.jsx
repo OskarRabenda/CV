@@ -11,7 +11,7 @@ export default function EntryVideo({ media, title }) {
   const label = media.label ?? 'Watch video'
 
   return (
-    <div className="media">
+    <>
       <button
         type="button"
         className="media__toggle"
@@ -64,6 +64,6 @@ export default function EntryVideo({ media, title }) {
           </figure>
         )}
       </div>
-    </div>
+    </>
   )
 }

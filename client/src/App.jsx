@@ -31,10 +31,8 @@ export default function App() {
     <>
       <Hero profile={profile} videoCount={entries.filter((entry) => entry.media).length} />
 
-      <main className="timeline">
-        <div className="timeline__inner">
-          <Timeline entries={entries} />
-        </div>
+      <main className="timeline page">
+        <Timeline entries={entries} />
       </main>
 
       <Footer profile={profile} />

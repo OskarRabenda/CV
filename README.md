@@ -65,6 +65,8 @@ this:
 | `summary`      | no       |                                                    |
 | `highlights`   | no       | Array of strings                                   |
 | `tags`         | no       | Array of strings                                   |
+| `link`         | no       | `{ "url": "https://...", "label": "Visit ..." }`    |
+| `media`        | no       | A video; see below                                 |
 
 Dates take either precision. `2024-09` renders as "Sep 2024"; `2024-09-28`
 renders as "28 Sep 2024". Mix them freely — durations are calculated correctly
@@ -189,7 +191,7 @@ cv/
 ├── client/                 React + Vite
 │   └── src/
 │       ├── components/     Hero, Timeline, TimelineEntry, EntryVideo, Footer
-│       ├── hooks/          useTimeline (fetch), useReveal (scroll animation)
+│       ├── hooks/          useTimeline (fetch)
 │       ├── lib/            date formatting
 │       └── styles/         global tokens + per-section CSS
 ├── server/                 Node + Express
@@ -206,7 +208,12 @@ cv/
 
 - Light and dark themes follow the operating system setting. Every text colour
   clears WCAG AA contrast in both.
-- Scroll-reveal animations are disabled for anyone with
-  `prefers-reduced-motion: reduce`, and cards stay visible if the animation
-  never runs.
+- The layout is a ruled notebook page: one margin line down the page, years
+  in the margin (sticky while you read that year), entries to its right. A
+  filled dot means the entry is ongoing; a hollow one means it has ended.
+- Entries are grouped by the year they started. Below 44rem wide the year
+  becomes a sticky heading above its entries.
+- Schibsted Grotesk is self-hosted from `@fontsource` in static weights. A
+  variable font prints to PDF as Type 3 drawings, which ATS parsers cannot
+  read, so do not swap it for the variable package.
 - No tracking, no external fonts, no CDN requests.

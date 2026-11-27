@@ -1,187 +1,151 @@
 .timeline {
-  padding: var(--space-16) var(--space-6);
-}
-
-.timeline__inner {
-  max-width: var(--content-width);
-  margin: 0 auto;
+  padding-bottom: var(--space-16);
 }
 
 .timeline__empty {
   padding: var(--space-12) 0;
-  color: var(--text-muted);
+  color: var(--graphite);
 }
 
-/* The spine ---------------------------------------------------------------- */
+/* A year: its numeral left of the margin, its entries right of it ----------- */
 
-.timeline__list {
-  position: relative;
+.year {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  padding-top: var(--space-12);
+}
+
+/* Stays in the margin while you read that year's entries, so you always know
+   when you are. Regular weight: big enough to find, quiet enough to read past. */
+.year__label {
+  position: sticky;
+  top: var(--space-6);
+  align-self: start;
+  padding-right: var(--space-4);
+  font-size: var(--text-year);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+
+.year__entries {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.timeline__list::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--space-2) - 1px);
-  width: 1px;
-  background: var(--border);
 }
 
 /* Entries ------------------------------------------------------------------ */
 
 .entry {
   position: relative;
-  padding-left: var(--space-8);
+  max-width: var(--measure);
   padding-bottom: var(--space-12);
-  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-/* Applied by JS only once an observer is watching, so a card is never
-   stranded invisible if the reveal never runs. "transition: none" makes
-   hiding instant -- only the reveal animates, never the hide. */
-.entry.is-hidden {
-  opacity: 0;
-  transform: translateY(var(--space-4));
-  transition: none;
-}
-
-.entry:last-child {
-  padding-bottom: 0;
-}
-
-/* One neutral marker. The type is stated in words below it, so colour has no
-   meaning left to carry. */
+/* Sits on the margin line. Filled while the work is still going on, hollow
+   once it has ended. */
 .entry__dot {
   position: absolute;
-  top: var(--space-6);
-  left: 0;
-  width: var(--space-4);
-  height: var(--space-4);
+  top: 0.4rem;
+  left: calc(-1 * var(--gutter) - 5px);
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  border: 1.5px solid var(--margin-line);
 }
 
-.entry__card {
-  padding: var(--space-6);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition: border-color 0.2s ease;
-}
-
-.entry__card:hover {
-  border-color: var(--border-strong);
+.entry[data-ongoing='true'] .entry__dot {
+  background: var(--margin-line);
 }
 
 .entry__meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
   font-size: var(--text-xs);
+  color: var(--faint);
 }
 
 .entry__dates {
   font-weight: 600;
-  color: var(--text);
-}
-
-.entry__duration,
-.entry__type {
-  color: var(--text-subtle);
-}
-
-.entry__type {
-  margin-left: auto;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .entry__title {
+  margin-top: var(--space-2);
   font-size: var(--text-md);
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .entry__organisation {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.entry__separator {
-  color: var(--text-subtle);
+  color: var(--graphite);
 }
 
 .entry__summary {
   margin-top: var(--space-4);
-  color: var(--text-muted);
 }
 
 .entry__highlights {
-  margin: var(--space-4) 0 0;
+  margin: var(--space-3) 0 0;
   padding-left: var(--space-4);
-  color: var(--text-muted);
+  color: var(--graphite);
 }
 
 .entry__highlights li {
   margin-top: var(--space-2);
+  padding-left: var(--space-1);
 }
 
 .entry__highlights li::marker {
-  color: var(--text-subtle);
+  content: '–';
+  color: var(--faint);
 }
 
 .entry__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-6) 0 0;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
-}
-
-.entry__tag {
-  padding: var(--space-1) var(--space-2);
   font-size: var(--text-xs);
-  color: var(--text-muted);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  color: var(--faint);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .entry,
-  .entry.is-hidden {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
+/* Things you can act on: the video and the project's own site --------------- */
 
-@media (max-width: 30rem) {
-  .entry__card {
-    padding: var(--space-4);
-  }
-
-  .entry__type {
-    margin-left: 0;
-  }
-}
-
-/* Video disclosure ---------------------------------------------------------- */
-
-.media {
+.entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
   margin-top: var(--space-4);
 }
 
-/* The only interactive control on the page, so it carries the accent: a
-   affordance nobody can find is the same as no affordance at all. */
+.entry__link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.entry__link:hover {
+  text-decoration-thickness: 2px;
+}
+
 .media__toggle {
   display: inline-flex;
   align-items: center;
@@ -190,20 +154,28 @@
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--pen);
   background: transparent;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--pen);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
 .media__toggle:hover {
-  background: var(--accent-soft);
+  background: var(--pen-soft);
+}
+
+.media__toggle[aria-expanded='true'] {
+  background: var(--pen-soft);
 }
 
 .media__icon {
   flex: none;
+}
+
+.media__panel {
+  flex-basis: 100%;
 }
 
 .media__panel[hidden] {
@@ -211,13 +183,12 @@
 }
 
 .media__figure {
-  margin: var(--space-3) 0 0;
+  margin: 0;
 }
 
 .media__player {
   display: block;
   width: 100%;
-  max-width: 100%;
   border-radius: var(--radius-sm);
   background: #000;
 }
@@ -225,11 +196,32 @@
 .media__caption {
   margin-top: var(--space-2);
   font-size: var(--text-xs);
-  color: var(--text-subtle);
+  color: var(--faint);
 }
 
-/* Print-only pointer to the live site; hidden on screen, where the reader is
-   already looking at the thing it points to. */
+/* Print-only pointer to the live site; on screen the reader is already here. */
 .media__print-note {
   display: none;
+}
+
+/* Narrow screens: no room for a margin column, so the year becomes a sticky
+   heading above its entries and the line moves to the left edge. */
+@media (max-width: 44rem) {
+  .year {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-8);
+    padding-left: calc(var(--margin) + var(--gutter));
+  }
+
+  /* Spans the full width, over the line, so it reads as a heading bar. */
+  .year__label {
+    z-index: 1;
+    top: 0;
+    margin: 0 0 var(--space-6) calc(-1 * (var(--margin) + var(--gutter)));
+    padding: var(--space-3) 0 var(--space-3) calc(var(--margin) + var(--gutter));
+    font-size: var(--text-xl);
+    text-align: left;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
 }

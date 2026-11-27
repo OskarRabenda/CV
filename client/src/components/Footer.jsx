@@ -3,8 +3,8 @@ export default function Footer({ profile }) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="footer">
-      <div className="footer__inner">
+    <footer className="footer page">
+      <div className="footer__inner page__text">
         <p className="footer__prompt">Want to know more? Get in touch.</p>
 
         {email && (

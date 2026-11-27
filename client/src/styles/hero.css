@@ -1,34 +1,33 @@
 /*
- * No full-viewport hold, no gradient wash, no scroll cue. The reader came to
- * read the timeline; the hero names who it belongs to and gets out of the way.
+ * The top of the page: who it belongs to, and nothing else. The year numerals
+ * below are the page's one loud element, so the hero stays plain.
  */
 
 .hero {
-  padding: var(--space-24) var(--space-6) var(--space-16);
-  border-bottom: 1px solid var(--border);
-}
-
-.hero__inner {
-  max-width: var(--content-width);
-  margin: 0 auto;
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-4);
 }
 
 .hero__name {
   font-size: var(--text-display);
   font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .hero__headline {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
+  max-width: 36rem;
   font-size: var(--text-md);
   font-weight: 400;
-  color: var(--text-muted);
+  line-height: 1.35;
+  color: var(--graphite);
 }
 
 .hero__intro {
   margin-top: var(--space-6);
-  max-width: 40rem;
-  color: var(--text-muted);
+  max-width: var(--measure);
+  color: var(--graphite);
 }
 
 .hero__print-note {

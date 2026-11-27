@@ -4,8 +4,8 @@ export default function Hero({ profile, videoCount = 0 }) {
   const displayUrl = bare.endsWith('/') ? bare.slice(0, -1) : bare
 
   return (
-    <header className="hero">
-      <div className="hero__inner">
+    <header className="hero page">
+      <div className="page__text">
         <h1 className="hero__name">{name}</h1>
         <p className="hero__headline">{headline}</p>
         {intro && <p className="hero__intro">{intro}</p>}

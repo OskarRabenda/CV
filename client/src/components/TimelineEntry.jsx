@@ -1,6 +1,5 @@
 import EntryVideo from './EntryVideo.jsx'
 import { formatDuration, formatRange } from '../lib/formatDate.js'
-import { useReveal } from '../hooks/useReveal.js'
 
 const TYPE_LABELS = {
   work: 'Work',
@@ -9,38 +8,28 @@ const TYPE_LABELS = {
 }
 
 export default function TimelineEntry({ entry }) {
-  const [ref, isHidden] = useReveal()
-  const { type, title, organisation, location, startDate, endDate, summary } = entry
+  const { type, title, organisation, location, startDate, endDate, summary, media, link } = entry
   const highlights = entry.highlights ?? []
   const tags = entry.tags ?? []
   const duration = formatDuration(startDate, endDate)
+  const isOngoing = !endDate
 
   return (
-    <li ref={ref} className={`entry ${isHidden ? 'is-hidden' : ''}`} data-type={type}>
+    <li className="entry" data-type={type} data-ongoing={isOngoing}>
       <span className="entry__dot" aria-hidden="true" />
 
-      <article className="entry__card">
-        <div className="entry__meta">
+      <article>
+        <p className="entry__meta">
           <time className="entry__dates" dateTime={startDate}>
             {formatRange(startDate, endDate)}
           </time>
-          {duration && <span className="entry__duration">{duration}</span>}
-          <span className="entry__type">{TYPE_LABELS[type] ?? type}</span>
-        </div>
+          {duration && <span>{duration}</span>}
+          <span>{TYPE_LABELS[type] ?? type}</span>
+        </p>
 
-        <h2 className="entry__title">{title}</h2>
+        <h3 className="entry__title">{title}</h3>
         <p className="entry__organisation">
-          {organisation}
-          {location && (
-            <>
-              {/* A real separator in the DOM, so assistive tech does not read
-                  "Company NameEindhoven" as a single word. */}
-              <span className="entry__separator" aria-hidden="true">
-                {' · '}
-              </span>
-              <span className="entry__location">{location}</span>
-            </>
-          )}
+          {location ? `${organisation}, ${location}` : organisation}
         </p>
 
         {summary && <p className="entry__summary">{summary}</p>}
@@ -53,14 +42,21 @@ export default function TimelineEntry({ entry }) {
           </ul>
         )}
 
-        {entry.media && <EntryVideo media={entry.media} title={title} />}
+        {(media || link) && (
+          <div className="entry__actions">
+            {link && (
+              <a className="entry__link" href={link.url} target="_blank" rel="noreferrer noopener">
+                {link.label}
+              </a>
+            )}
+            {media && <EntryVideo media={media} title={title} />}
+          </div>
+        )}
 
         {tags.length > 0 && (
           <ul className="entry__tags" aria-label="Skills and tools">
             {tags.map((tag) => (
-              <li key={tag} className="entry__tag">
-                {tag}
-              </li>
+              <li key={tag}>{tag}</li>
             ))}
           </ul>
         )}
